@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19 12:00",
+  "updated": "2026-12-20 00:00",
   "contests": [
     {
       "title": "제5회 위즈덤하우스 어린이청소년 판타지문학상",
@@ -391,6 +391,18 @@
       "source": "https://linkareer.com/activity/368648"
     },
     {
+      "title": "민음사 〈오늘의 작가상〉",
+      "deadline": "2027-02-26",
+      "categories": [
+        "소설"
+      ],
+      "field": "장편소설 (200자 원고지 기준 500매 이상)",
+      "eligibility": "신인·기성 작가 제한 없음, 다른 곳에서 발표·수상 이력 없는 작품, 생성형 AI 작성 원고 불가",
+      "benefit": "상금 3,000만 원(선인세), 민음사 '오늘의 젊은 작가' 시리즈 출간",
+      "apply": "우편 (06027 서울시 강남구 도산대로1길 62 504호, 〈오늘의 작가상〉 담당자 앞), 마감일 소인 유효, 발표 2027년 《릿터》 6·7월호",
+      "source": "https://www.instagram.com/p/DhHa4EEEgiU/"
+    },
+    {
       "title": "키위웹툰 제1회 웹소설 공모전",
       "deadline": "2027-02-28",
       "categories": [
@@ -401,6 +413,18 @@
       "benefit": "상금 없음, 대상·우수상 정식연재 계약 (수익 배분 80%/70%)",
       "apply": "마감 23:59 (접수 2026-12-02~), 발표 2027-03-15",
       "source": "https://road1534.tistory.com/m/entry/2027-%ED%82%A4%EC%9C%84%EC%9B%B9%ED%88%B0-%EC%A0%9C1%ED%9A%8C-%EC%9B%B9%EC%86%8C%EC%84%A4-%EA%B3%B5%EB%AA%A0%EC%A0%84%EF%BD%9C%EC%99%84%EA%B2%B0-%EC%97%86%EC%9D%B4-%EC%9D%91%EB%AA%A8-10%ED%99%94-%EC%97%B0%EC%9E%AC-%EC%A1%B0%EA%B1%B4%C2%B7%EC%8B%A0%EC%B2%AD-%EB%B0%A9%EB%B2%95"
+    },
+    {
+      "title": "GoodNovel 영감 버스 「사랑 갈아타겠습니다!」",
+      "deadline": "2027-03-02",
+      "categories": [
+        "소설"
+      ],
+      "field": "한국어 웹소설, 주제에 맞는 로맨스 (최소 분량 표기 없음, 전체 줄거리·예상 분량·연재 주기 제출)",
+      "eligibility": "GoodNovel 계약 이력이 없는 작품",
+      "benefit": "조회수 8만 회 이상 작품 중 1편 1,000달러, 2만 회 달성작 300달러",
+      "apply": "접수 2026-12-02~",
+      "source": "https://aibookcraft.app/ko/blog/webnovel-contests"
     },
     {
       "title": "2027 창비청소년문학상",
