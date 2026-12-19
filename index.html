@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AouRT — 문학 페이지 모음</title>
+<meta name="description" content="AouRT 문학 페이지 모음. 문학·출판 공모전 리스트 등.">
+<style>
+:root{
+  --bg:#faf7f1; --surface:#fffdf8; --text:#2b2620; --muted:#7a6f60;
+  --border:#e5dcc9; --accent:#8a5a2b; --accent-soft:#f3e9d7;
+  --shadow:0 2px 14px rgba(90,70,40,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#171410; --surface:#211c16; --text:#ece4d4; --muted:#a89a84;
+    --border:#3a3226; --accent:#d9a55c; --accent-soft:#2e2619;
+    --shadow:0 2px 14px rgba(0,0,0,.4);
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  line-height:1.65}
+.wrap{max-width:880px;margin:0 auto;padding:56px 20px 72px}
+header{text-align:center;margin-bottom:48px}
+h1{font-family:Georgia,"Nanum Myeongjo","Noto Serif KR",serif;
+  font-size:2.6rem;letter-spacing:.08em;margin:0 0 8px;font-weight:600}
+.tagline{color:var(--muted);margin:0;font-size:1rem}
+.rule{width:56px;height:2px;background:var(--accent);margin:22px auto 0;border-radius:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.card{display:block;background:var(--surface);border:1px solid var(--border);
+  border-radius:14px;padding:26px 24px;text-decoration:none;color:inherit;
+  box-shadow:var(--shadow);transition:transform .15s ease,border-color .15s ease}
+.card:hover{transform:translateY(-3px);border-color:var(--accent)}
+.card .kicker{font-size:.78rem;letter-spacing:.14em;color:var(--accent);
+  text-transform:uppercase;margin-bottom:8px}
+.card h2{font-family:Georgia,"Nanum Myeongjo","Noto Serif KR",serif;
+  font-size:1.3rem;margin:0 0 8px;font-weight:600}
+.card p{margin:0;color:var(--muted);font-size:.94rem}
+.card .go{display:inline-block;margin-top:16px;color:var(--accent);font-size:.9rem;font-weight:600}
+footer{margin-top:56px;text-align:center;color:var(--muted);font-size:.85rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>AouRT</h1>
+    <p class="tagline">문학 페이지 모음</p>
+    <div class="rule"></div>
+  </header>
+
+  <main class="grid">
+    <a class="card" href="contests/">
+      <div class="kicker">Contests</div>
+      <h2>문학·출판 공모전 리스트</h2>
+      <p>소설·시·산문·비문학·아동청소년·그림책·평론 분야별 공모전을 마감일 순으로 정리합니다. 매일 00시와 12시에 업데이트됩니다.</p>
+      <span class="go">리스트 보기 →</span>
+    </a>
+    <!-- 새 섹션은 여기에 카드를 추가하세요. 예: works/, notes/ -->
+  </main>
+
+  <footer>AouRT · 문학 관련 페이지를 모아두는 공간</footer>
+</div>
+</body>
+</html>

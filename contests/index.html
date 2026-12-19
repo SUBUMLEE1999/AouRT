@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>문학·출판 공모전 리스트 — AouRT</title>
+<meta name="description" content="문학·출판 공모전을 분야별로 마감일 순 정리한 리스트.">
+<style>
+:root{
+  --bg:#faf7f1; --surface:#fffdf8; --text:#2b2620; --muted:#7a6f60;
+  --border:#e5dcc9; --accent:#8a5a2b; --accent-soft:#f3e9d7;
+  --danger:#b3352b; --danger-soft:#fbeae8;
+  --shadow:0 2px 12px rgba(90,70,40,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#171410; --surface:#211c16; --text:#ece4d4; --muted:#a89a84;
+    --border:#3a3226; --accent:#d9a55c; --accent-soft:#2e2619;
+    --danger:#f08a7d; --danger-soft:#3a211d;
+    --shadow:0 2px 12px rgba(0,0,0,.4);
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  line-height:1.6}
+.wrap{max-width:920px;margin:0 auto;padding:40px 18px 72px}
+.back{color:var(--muted);text-decoration:none;font-size:.9rem}
+.back:hover{color:var(--accent)}
+h1{font-family:Georgia,"Nanum Myeongjo","Noto Serif KR",serif;
+  font-size:2rem;margin:10px 0 6px;font-weight:600}
+.updated{color:var(--muted);font-size:.9rem;margin:0 0 24px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.tab{appearance:none;border:1px solid var(--border);background:var(--surface);
+  color:var(--text);border-radius:999px;padding:7px 16px;font-size:.92rem;
+  cursor:pointer;font-family:inherit}
+.tab:hover{border-color:var(--accent)}
+.tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (prefers-color-scheme: dark){
+  .tab[aria-selected="true"]{color:#1c160e}
+}
+h2.section{font-family:Georgia,"Nanum Myeongjo","Noto Serif KR",serif;
+  font-size:1.25rem;margin:36px 0 16px;font-weight:600}
+h2.section:first-of-type{margin-top:0}
+.count{color:var(--muted);font-size:.9rem;font-family:inherit;font-weight:400}
+.list{display:grid;gap:14px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;
+  padding:20px 22px;box-shadow:var(--shadow)}
+.card.urgent{border-color:var(--danger)}
+.card.closed{opacity:.62}
+.card-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 12px}
+.card h3{font-size:1.08rem;margin:0;font-weight:700}
+.dday{font-weight:700;font-size:.92rem;color:var(--accent);
+  background:var(--accent-soft);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.dday.urgent{color:var(--danger);background:var(--danger-soft)}
+.dday.closed{color:var(--muted);background:transparent;border:1px solid var(--border)}
+.deadline{color:var(--muted);font-size:.9rem;white-space:nowrap}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
+.tag{font-size:.78rem;border:1px solid var(--border);border-radius:999px;
+  padding:1px 9px;color:var(--muted)}
+dl{margin:10px 0 0;display:grid;grid-template-columns:52px 1fr;gap:3px 12px;font-size:.93rem}
+dt{color:var(--muted);font-weight:600}
+dd{margin:0;overflow-wrap:anywhere}
+.source{margin-top:12px;font-size:.9rem}
+.source a{color:var(--accent)}
+.empty{color:var(--muted);padding:28px 0;text-align:center}
+footer{margin-top:52px;color:var(--muted);font-size:.85rem;text-align:center}
+@media (max-width:560px){
+  h1{font-size:1.6rem}
+  .card{padding:16px}
+  dl{grid-template-columns:44px 1fr}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../">← AouRT</a>
+  <h1>문학·출판 공모전 리스트</h1>
+  <p class="updated" id="updated">불러오는 중…</p>
+
+  <nav class="tabs" id="tabs" aria-label="분야 필터"></nav>
+
+  <main id="main">
+    <p class="empty">공모전 목록을 불러오는 중입니다.</p>
+  </main>
+
+  <footer>마감일·조건은 주최 측 공고를 기준으로 확인하세요.</footer>
+</div>
+
+<script>
+"use strict";
+var CATEGORIES = ["전체","소설","시","산문·수필","비문학","아동·청소년","그림책","평론·문예지"];
+var current = "전체";
+var contests = [];
+
+function todayStart(){
+  var n = new Date();
+  return new Date(n.getFullYear(), n.getMonth(), n.getDate());
+}
+function parseDeadline(s){
+  if(!s) return null;
+  var p = s.split("-");
+  if(p.length !== 3) return null;
+  return new Date(+p[0], +p[1]-1, +p[2]);
+}
+function dday(c){
+  var d = parseDeadline(c.deadline);
+  if(!d) return null;
+  return Math.round((d - todayStart()) / 86400000);
+}
+function esc(s){
+  return String(s == null ? "" : s)
+    .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;");
+}
+function row(label, value){
+  if(!value) return "";
+  return "<dt>" + label + "</dt><dd>" + esc(value) + "</dd>";
+}
+function cardHTML(c){
+  var dd = dday(c);
+  var closed = dd !== null && dd < 0;
+  var urgent = dd !== null && dd >= 0 && dd <= 7;
+  var badge, badgeCls = "dday";
+  if(dd === null){ badge = c.deadline_note || "마감 미정"; }
+  else if(closed){ badge = "마감됨"; badgeCls += " closed"; }
+  else if(dd === 0){ badge = "D-Day"; badgeCls += " urgent"; }
+  else { badge = "D-" + dd; if(urgent) badgeCls += " urgent"; }
+  var deadlineText = c.deadline ? "마감 " + c.deadline : (c.deadline_note || "");
+  var tags = (c.categories || []).map(function(t){
+    return '<span class="tag">' + esc(t) + "</span>";
+  }).join("");
+  var source = c.source
+    ? '<p class="source"><a href="' + esc(c.source) + '" target="_blank" rel="noopener">출처 / 공고 보기 ↗</a></p>'
+    : "";
+  return '<article class="card' + (urgent ? " urgent" : "") + (closed ? " closed" : "") + '">'
+    + '<div class="card-top"><h3>' + esc(c.title) + "</h3>"
+    + '<span class="' + badgeCls + '">' + esc(badge) + "</span>"
+    + (deadlineText ? '<span class="deadline">' + esc(deadlineText) + "</span>" : "")
+    + "</div>"
+    + (tags ? '<div class="tags">' + tags + "</div>" : "")
+    + "<dl>"
+    + row("분야", c.field)
+    + row("자격", c.eligibility)
+    + row("혜택", c.benefit)
+    + row("접수", c.apply)
+    + "</dl>"
+    + source
+    + "</article>";
+}
+function render(){
+  var filtered = contests.filter(function(c){
+    return current === "전체" || (c.categories || []).indexOf(current) !== -1;
+  });
+  var open = [], closed = [];
+  filtered.forEach(function(c){
+    var dd = dday(c);
+    if(dd !== null && dd < 0) closed.push(c); else open.push(c);
+  });
+  function byDeadline(a, b){
+    var da = a.deadline || "9999-12-31", db = b.deadline || "9999-12-31";
+    return da < db ? -1 : da > db ? 1 : 0;
+  }
+  open.sort(byDeadline);
+  closed.sort(byDeadline);
+  var html = "";
+  html += '<h2 class="section">모집 중 / 예정 <span class="count">' + open.length + "건</span></h2>";
+  html += open.length
+    ? '<div class="list">' + open.map(cardHTML).join("") + "</div>"
+    : '<p class="empty">해당 분야의 모집 중 공모전이 없습니다.</p>';
+  if(closed.length){
+    html += '<h2 class="section">마감됨 <span class="count">' + closed.length + "건</span></h2>";
+    html += '<div class="list">' + closed.map(cardHTML).join("") + "</div>";
+  }
+  document.getElementById("main").innerHTML = html;
+}
+function renderTabs(){
+  var nav = document.getElementById("tabs");
+  nav.innerHTML = CATEGORIES.map(function(cat){
+    return '<button type="button" class="tab" data-cat="' + esc(cat) + '" aria-selected="'
+      + (cat === current) + '">' + esc(cat) + "</button>";
+  }).join("");
+  Array.prototype.forEach.call(nav.querySelectorAll(".tab"), function(btn){
+    btn.addEventListener("click", function(){
+      current = btn.getAttribute("data-cat");
+      renderTabs();
+      render();
+    });
+  });
+}
+renderTabs();
+fetch("data.json")
+  .then(function(r){
+    if(!r.ok) throw new Error("HTTP " + r.status);
+    return r.json();
+  })
+  .then(function(data){
+    contests = data.contests || [];
+    document.getElementById("updated").textContent =
+      "최종 업데이트: " + (data.updated || "-") + " · 모집 중/예정 " + contests.length + "건";
+    render();
+  })
+  .catch(function(err){
+    document.getElementById("updated").textContent = "";
+    document.getElementById("main").innerHTML =
+      '<p class="empty">목록을 불러오지 못했습니다. (' + esc(err.message) + ")</p>";
+  });
+</script>
+</body>
+</html>
