@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20 00:00",
+  "updated": "2026-12-20 12:00",
   "contests": [
     {
       "title": "제5회 위즈덤하우스 어린이청소년 판타지문학상",
@@ -312,6 +312,18 @@
       "benefit": "대상 50만 원, 최우수상 30만 원, 우수상 각 20만 원, 가작 각 15만 원, 입상작 게재",
       "apply": "이메일 kwun1133@daum.net, 마감 자정, 발표 2027-02-28",
       "source": "https://www.globalnewsagency.kr/news/articleView.html?idxno=508783"
+    },
+    {
+      "title": "제5회 창비그림책상 (창비)",
+      "deadline": "2027-01-31",
+      "categories": [
+        "그림책"
+      ],
+      "field": "미발표 창작 그림책 더미북 PDF (분량·판형 자유, 20MB 이하)",
+      "eligibility": "신인·기성 작가 제한 없음, 글·그림 작가가 달라도 응모 가능, AI 제작 글·그림 응모 불가",
+      "benefit": "대상 고료(선인세) 1,000만 원·상패·볼로냐 국제아동도서전 참관, 우수상 500만 원, 가작 상패·볼로냐 참관, 단행본 출간",
+      "apply": "창비 원고 공모 사이트 apply.changbi.com, 접수 2026-10-31~, 공식 표기 마감 2027-01-31 09:59:59, 발표 2027-03-19 예정으로 안내됨",
+      "source": "https://apply.changbi.com/contest-events/8"
     },
     {
       "title": "제12회 투데이신문 직장인 신춘문예",
