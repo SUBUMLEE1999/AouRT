@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VFX · XR 레퍼런스 — AouRT</title>
+<meta name="description" content="TouchDesigner XR 인터랙션, Blender 게임 VFX, Unity/Unreal 게임 구현, Tripo·ComfyUI AI VFX 디자인 레퍼런스와 시사점·적용 방안 정리.">
+<style>
+:root{
+  --bg:#0d1017; --surface:#151a24; --surface2:#1b2230; --text:#e8ecf4; --muted:#94a0b5;
+  --border:#263042; --accent:#5eead4; --accent2:#a78bfa; --chip:#1e2739;
+  --shadow:0 4px 20px rgba(0,0,0,.35);
+}
+@media (prefers-color-scheme: light){
+  :root{
+    --bg:#f4f6fa; --surface:#ffffff; --surface2:#eef1f7; --text:#1a2130; --muted:#5d6b82;
+    --border:#d9e0ec; --accent:#0d9488; --accent2:#7c3aed; --chip:#e6ebf4;
+    --shadow:0 2px 14px rgba(30,45,80,.08);
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;line-height:1.65}
+.wrap{max-width:1020px;margin:0 auto;padding:44px 20px 72px}
+.back{color:var(--muted);text-decoration:none;font-size:.9rem}
+.back:hover{color:var(--accent)}
+header{margin:18px 0 8px}
+.kicker{font-size:.78rem;letter-spacing:.16em;color:var(--accent);text-transform:uppercase}
+h1{font-size:2rem;margin:6px 0 10px;line-height:1.3}
+.lead{color:var(--muted);margin:0;max-width:760px}
+.meta{color:var(--muted);font-size:.85rem;margin-top:14px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 6px;position:sticky;top:0;
+  background:var(--bg);padding:12px 0;z-index:5}
+.filters button{border:1px solid var(--border);background:var(--chip);color:var(--text);
+  border-radius:999px;padding:7px 15px;font-size:.9rem;cursor:pointer;font-family:inherit}
+.filters button.active{background:var(--accent);color:#06231f;border-color:var(--accent);font-weight:700}
+@media (prefers-color-scheme: light){.filters button.active{color:#fff}}
+.count{color:var(--muted);font-size:.88rem;margin:4px 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;
+  padding:20px;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.card .cat{font-size:.74rem;letter-spacing:.1em;color:var(--accent2);text-transform:uppercase;margin-bottom:6px}
+.card h2{font-size:1.05rem;margin:0 0 10px;line-height:1.45}
+.card h2 a{color:inherit;text-decoration:none}
+.card h2 a:hover{color:var(--accent);text-decoration:underline}
+.card p{margin:0 0 10px;font-size:.92rem;color:var(--muted)}
+.card .label{color:var(--accent);font-weight:700;font-size:.82rem;letter-spacing:.04em}
+.card .license{margin-top:auto;padding-top:10px;border-top:1px dashed var(--border);
+  font-size:.82rem;color:var(--muted)}
+.card .src{display:inline-block;margin-top:10px;color:var(--accent);font-size:.88rem;
+  font-weight:600;text-decoration:none}
+.card .src:hover{text-decoration:underline}
+.synth{margin-top:48px}
+.synth h2{font-size:1.35rem;margin:0 0 16px}
+.synth .grid{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.synth .card p{color:var(--text);font-size:.93rem}
+footer{margin-top:56px;text-align:center;color:var(--muted);font-size:.85rem}
+footer a{color:var(--accent);text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../">← AouRT 허브</a>
+  <header>
+    <div class="kicker">Reference</div>
+    <h1>VFX · XR 레퍼런스</h1>
+    <p class="lead">TouchDesigner XR 인터랙션, Blender 기반 게임 VFX, Unity/Unreal 엔진 게임 구현,
+    Tripo·ComfyUI 등 AI 기반 VFX 디자인 레퍼런스를 조사해 각 레퍼런스의 주요 내용, 시사점,
+    적용 방안을 원본 링크와 함께 정리했습니다.</p>
+    <p class="meta" id="meta"></p>
+  </header>
+
+  <nav class="filters" id="filters"></nav>
+  <p class="count" id="count"></p>
+  <main class="grid" id="grid"></main>
+
+  <section class="synth">
+    <h2>종합 시사점</h2>
+    <div class="grid" id="synth"></div>
+  </section>
+
+  <footer>AouRT · <a href="../contests/">문학·출판 공모전 리스트</a></footer>
+</div>
+
+<script>
+const state = { cat: "전체", data: null };
+
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+
+function render(){
+  const d = state.data;
+  const refs = d.refs.filter(r => state.cat === "전체" || r.category === state.cat);
+  document.getElementById("count").textContent = refs.length + "건";
+  document.getElementById("grid").innerHTML = refs.map(r => `
+    <article class="card">
+      <div class="cat">${esc(r.category)}</div>
+      <h2><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title)}</a></h2>
+      <p>${esc(r.summary)}</p>
+      <p><span class="label">시사점</span><br>${esc(r.insight)}</p>
+      <p><span class="label">적용 방안</span><br>${esc(r.apply)}</p>
+      <div class="license">비용·라이선스: ${esc(r.license)}</div>
+      <a class="src" href="${esc(r.url)}" target="_blank" rel="noopener">원본 보기 →</a>
+    </article>`).join("");
+}
+
+fetch("data.json").then(r => r.json()).then(d => {
+  state.data = d;
+  document.getElementById("meta").textContent =
+    `총 ${d.refs.length}건 · 업데이트 ${d.updated} · ${d.note}`;
+  const cats = ["전체", ...d.categories];
+  const nav = document.getElementById("filters");
+  nav.innerHTML = cats.map(c =>
+    `<button data-cat="${esc(c)}" class="${c==="전체"?"active":""}">${esc(c)}</button>`).join("");
+  nav.addEventListener("click", e => {
+    const b = e.target.closest("button"); if(!b) return;
+    state.cat = b.dataset.cat;
+    nav.querySelectorAll("button").forEach(x => x.classList.toggle("active", x === b));
+    render();
+  });
+  document.getElementById("synth").innerHTML = d.synthesis.map(s => `
+    <article class="card"><h2>${esc(s.title)}</h2><p>${esc(s.body)}</p></article>`).join("");
+  render();
+}).catch(() => {
+  document.getElementById("grid").innerHTML = "<p>데이터를 불러오지 못했습니다.</p>";
+});
+</script>
+</body>
+</html>
