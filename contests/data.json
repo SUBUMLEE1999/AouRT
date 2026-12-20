@@ -1,18 +1,17 @@
 {
-  "updated": "2026-12-20 12:00",
+  "updated": "2026-12-21 00:00",
   "contests": [
     {
-      "title": "제5회 위즈덤하우스 어린이청소년 판타지문학상",
-      "deadline": "2026-12-20",
+      "title": "우리 삶 속의 ⌜생명과 돌봄⌟ 이야기 공모전 (가톨릭꽃동네대학교)",
+      "deadline": "2026-12-22",
       "categories": [
-        "소설",
-        "아동·청소년"
+        "산문·수필"
       ],
-      "field": "어린이 부문·청소년 부문 미발표 판타지 소설",
-      "eligibility": "",
-      "benefit": "부문별 대상 상금 2,000만 원, 우수상 500만 원",
-      "apply": "이메일 kidscontest@wisdomhouse.co.kr, 발표 2027-03 말",
-      "source": "https://www.wisdomhouse.co.kr/contest/info/8"
+      "field": "에세이 (이야기 공모)",
+      "eligibility": "제한 없음",
+      "benefit": "상장 수여 (세부 미확인)",
+      "apply": "접수 2026-11-27~ (방법 미확인)",
+      "source": "https://write.sapmanri.com/c/"
     },
     {
       "title": "2027 오륙도신문 신춘문예",
@@ -25,6 +24,32 @@
       "benefit": "부문별 상금 100만 원",
       "apply": "우편 (48456 부산광역시 남구 수영로 14, 창조빌딩 2층 오륙도신문 신춘문예 담당자), 디카시는 출력물 우편 + 파일 이메일 ordnews@hanmail.net 병행. 우체국 소인 유효, 발표 2027-01-01 예정",
       "source": "https://infjsoul.com/2027-sinchun-munye-contests/"
+    },
+    {
+      "title": "서정문학 제113기 신인문학상 공모",
+      "deadline": "2026-12-29",
+      "categories": [
+        "시",
+        "소설",
+        "평론·문예지"
+      ],
+      "field": "시·소설 등 문예지 신인문학상",
+      "eligibility": "",
+      "benefit": "",
+      "apply": "이메일 접수 (세부 요강 미확인)",
+      "source": "https://write.sapmanri.com/c/%EC%84%9C%EC%A0%95%EB%AC%B8%ED%95%99-%EC%A0%9C113%EA%B8%B0-%EC%8B%A0%EC%9D%B8%EB%AC%B8%ED%95%99%EC%83%81-%EA%B3%B5%EB%AA%A8-a2ffb8.html"
+    },
+    {
+      "title": "2027 K-디카시저널 디카시 신춘문예",
+      "deadline": "2026-12-30",
+      "categories": [
+        "시"
+      ],
+      "field": "디카시",
+      "eligibility": "신인·기성 누구나",
+      "benefit": "최고 300만 원으로 안내됨",
+      "apply": "이메일, 접수 2026-12-01~",
+      "source": "https://write.sapmanri.com/c/2027-%EB%94%94%EC%B9%B4%EC%8B%9C-%EC%8B%A0%EC%B6%98%EB%AC%B8%EC%98%88-%EC%9E%91%ED%92%90%EB%AA%A8%EC%A7%91-8d0227.html"
     },
     {
       "title": "소소한설 공모전 (도서출판 득수)",
@@ -130,6 +155,80 @@
       "source": "https://write.sapmanri.com/c/"
     },
     {
+      "title": "그날, 무슨 일이 있었냐면 창작 스토리 공모전 (루프웍스)",
+      "deadline": "2026-12-31",
+      "categories": [
+        "소설"
+      ],
+      "field": "창작 스토리",
+      "eligibility": "만 19~29세 서울/경기 청년",
+      "benefit": "대상 25만 원, 최우수상 각 10만 원 등, 수상작 웹드라마 제작 게시",
+      "apply": "구글폼, 기간 2026-12-01~31",
+      "source": "https://www.all-con.co.kr/view/contest/545734?device=mobile"
+    },
+    {
+      "title": "제2회 외황강 문학상 장편소설 전국 공모전 (울산 남구)",
+      "deadline": "2026-12-31",
+      "categories": [
+        "소설"
+      ],
+      "field": "장편소설 (원고지 800매 안팎)",
+      "eligibility": "신인·기성 불문",
+      "benefit": "상금 1억 원으로 안내됨",
+      "apply": "이메일 (일정 연장변경 공고)",
+      "source": "https://write.sapmanri.com/c/%EC%A0%9C2%ED%9A%8C-%EC%99%B8%ED%99%A9%EA%B0%95-%EB%AC%B8%ED%95%99%EC%83%81-%EC%9E%A5%ED%8E%B8%EC%86%8C%EC%84%A4-%EC%A0%84%EA%B5%AD-%EA%B3%B5%EB%AA%A8%EC%A0%84-%EC%9D%BC%EC%A0%95-%EC%97%B0%EC%9E%A5%EB%B3%80%EA%B2%BD-9a46cb.html"
+    },
+    {
+      "title": "제4회 청백리 최만리 우리말 한글 시·시조·동시 전국 공모전",
+      "deadline": "2026-12-31",
+      "categories": [
+        "시",
+        "아동·청소년"
+      ],
+      "field": "시·시조·동시",
+      "eligibility": "",
+      "benefit": "일반부 최우수 100만 원, 학생부 30만 원으로 안내됨",
+      "apply": "이메일 접수 (세부 요강 미확인)",
+      "source": "https://write.sapmanri.com/c/%EC%A0%9C4%ED%9A%8C-%EC%B2%AD%EB%B0%B1%EB%A6%AC-%EC%B5%9C%EB%A7%8C%EB%A6%AC-%EC%9A%B0%EB%A6%AC%EB%A7%90-%ED%95%9C%EA%B8%80-%EC%8B%9C-%EC%8B%9C%EC%A1%B0-%EB%8F%99%EC%8B%9C-%EC%A0%84%EA%B5%AD-%EA%B3%B5%EB%AA%A8%EC%A0%84-ad069e.html"
+    },
+    {
+      "title": "동시 먹는 달팽이 신인추천작 공모",
+      "deadline": "2026-12-31",
+      "categories": [
+        "시",
+        "아동·청소년"
+      ],
+      "field": "동시",
+      "eligibility": "미등단 신인",
+      "benefit": "최고 100만 원으로 안내됨",
+      "apply": "이메일 접수 (세부 요강 미확인)",
+      "source": "https://write.sapmanri.com/c/%EB%8F%99%EC%8B%9C-%EB%A8%B9%EB%8A%94-%EB%8B%AC%ED%8C%BD%EC%9D%B4-%EC%8B%A0%EC%9D%B8%EC%B6%94%EC%B2%9C%EC%9E%91-%EA%B3%B5%EB%AA%A8-0ee30a.html"
+    },
+    {
+      "title": "한국소설가협회 한국소설신인상",
+      "deadline": "2026-12-31",
+      "categories": [
+        "소설"
+      ],
+      "field": "소설 (단편·중편)",
+      "eligibility": "",
+      "benefit": "상패·고료·작품 게재로 안내됨 (금액 미확인)",
+      "apply": "이메일 접수 (세부 요강 미확인)",
+      "source": "https://write.sapmanri.com/c/%ED%95%9C%EA%B5%AD%EC%86%8C%EC%84%A4%EA%B0%80%ED%98%8C%ED%9A%8C-%ED%95%9C%EA%B5%AD%EC%86%8C%EC%84%A4%EC%8B%A0%EC%9D%B8%EC%83%81-aca4f8.html"
+    },
+    {
+      "title": "제27회 계간 문예창작 신인상 공모",
+      "deadline": "2027-01-04",
+      "categories": [
+        "평론·문예지"
+      ],
+      "field": "문학 (세부 부문 미확인)",
+      "eligibility": "",
+      "benefit": "",
+      "apply": "이메일 접수 (세부 요강 미확인)",
+      "source": "https://write.sapmanri.com/c/%EC%A0%9C27%ED%9A%8C-%EA%B3%84%EA%B0%84-%EB%AC%B8%EC%98%88%EC%B0%BD%EC%9E%91-%EC%8B%A0%EC%9D%B8%EC%83%81-%EA%B3%B5%EB%AA%A8-eda8b0.html"
+    },
+    {
       "title": "2027년 상상인 신춘문예 공모",
       "deadline": "2027-01-05",
       "categories": [
@@ -146,13 +245,29 @@
       "title": "제21회 쿨투라 신인상 모집 (문화전문지 쿨투라)",
       "deadline": "2027-01-05",
       "categories": [
-        "평론·문예지"
+        "평론·문예지",
+        "시",
+        "소설",
+        "아동·청소년"
       ],
-      "field": "문학 (세부 부문·상금은 공고 확인 필요)",
+      "field": "평론·시·소설·동화 부문 (링커리어 상세 확인)",
       "eligibility": "",
       "benefit": "",
       "apply": "",
       "source": "https://www.instagram.com/p/DhF0pMgnX1m/"
+    },
+    {
+      "title": "제13회 계간 시창작 신인상 공모",
+      "deadline": "2027-01-09",
+      "categories": [
+        "시",
+        "평론·문예지"
+      ],
+      "field": "시",
+      "eligibility": "",
+      "benefit": "",
+      "apply": "이메일 접수 (세부 요강 미확인)",
+      "source": "https://write.sapmanri.com/c/%EC%A0%9C13%ED%9A%8C-%EA%B3%84%EA%B0%84-%EC%8B%9C%EC%B0%BD%EC%9E%91-%EC%8B%A0%EC%9D%B8%EC%83%81-%EA%B3%B5%EB%AA%A8-450ee0.html"
     },
     {
       "title": "제1회 ALONA 웹소설 공모전",
@@ -205,6 +320,49 @@
       "source": "https://write.sapmanri.com/c/"
     },
     {
+      "title": "2027 계간 시에 신인상 작품공모 상반기",
+      "deadline": "2027-01-10",
+      "categories": [
+        "시",
+        "소설",
+        "산문·수필",
+        "평론·문예지"
+      ],
+      "field": "시 10편·단편소설 2편·수필",
+      "eligibility": "",
+      "benefit": "",
+      "apply": "이메일 접수 (세부 요강 미확인)",
+      "source": "https://write.sapmanri.com/c/2027-%EA%B3%84%EA%B0%84-%EC%8B%9C%EC%97%90-%EC%8B%A0%EC%9D%B8%EC%83%81-%EC%9E%91%ED%92%88%EA%B3%B5%EB%AA%A8-%EC%83%81%EB%B0%98%EA%B8%B0-795c9f.html"
+    },
+    {
+      "title": "계간 불교문예 2027년 신인상 공모",
+      "deadline": "2027-01-10",
+      "categories": [
+        "시",
+        "소설",
+        "산문·수필",
+        "평론·문예지",
+        "아동·청소년"
+      ],
+      "field": "시·시조·동시·소설·수필·평론·동화",
+      "eligibility": "",
+      "benefit": "",
+      "apply": "이메일 접수 (세부 요강 미확인)",
+      "source": "https://write.sapmanri.com/c/%EA%B3%84%EA%B0%84-%EB%B6%88%EA%B5%90%EB%AC%B8%EC%98%88-2027%EB%85%84-%EC%8B%A0%EC%9D%B8%EC%83%81-%EA%B3%B5%EB%AA%A8-905c6e.html"
+    },
+    {
+      "title": "2027 RE:SSO 스토리 공모전",
+      "deadline": "2027-01-10",
+      "categories": [
+        "소설"
+      ],
+      "field": "스토리 (주제: 할래 말래? 고민보다 GO!)",
+      "eligibility": "대학생·대학원생·일반인 (일부 안내에 지역 제한 표기)",
+      "benefit": "대상 100만 원, 최우수상 50만 원 등",
+      "apply": "접수 2026-12-18~로 안내됨 (방법 미확인)",
+      "source": "https://www.instagram.com/p/DhJ2icGlB40/"
+    },
+    {
       "title": "《수필가》 2027년 봄호 신인등단 작품 공모전",
       "deadline": "2027-01-15",
       "categories": [
@@ -216,6 +374,34 @@
       "benefit": "최고 30만 원 (세부 요강 미확인)",
       "apply": "",
       "source": "https://write.sapmanri.com/c/"
+    },
+    {
+      "title": "2027 우리문학 봄호 신춘 신인상 공모",
+      "deadline": "2027-01-15",
+      "categories": [
+        "시",
+        "평론·문예지"
+      ],
+      "field": "시 등 문학 부문",
+      "eligibility": "타 문예지 미등단 신인",
+      "benefit": "",
+      "apply": "이메일 접수 (세부 요강 미확인)",
+      "source": "https://write.sapmanri.com/c/2027-%EC%9A%B0%EB%A6%AC%EB%AC%B8%ED%95%99-%EB%B4%84%ED%98%B8-%EC%8B%A0%EC%9D%B8%EC%83%81-%EA%B3%B5%EB%AA%A8-ed8e3e.html"
+    },
+    {
+      "title": "2026 계간 시학과 시 32호 신인문학상 공모",
+      "deadline": "2027-01-16",
+      "categories": [
+        "시",
+        "산문·수필",
+        "평론·문예지",
+        "아동·청소년"
+      ],
+      "field": "시·시조·동시·수필 등",
+      "eligibility": "",
+      "benefit": "",
+      "apply": "이메일 접수 (세부 요강 미확인)",
+      "source": "https://write.sapmanri.com/c/2026-%EA%B3%84%EA%B0%84-%EC%8B%9C%ED%95%99%EA%B3%BC-%EC%8B%9C-32%ED%98%B8-%EC%8B%A0%EC%9D%B8%EB%AC%B8%ED%95%99%EC%83%81-%EA%B3%B5%EB%AA%A8-e23efe.html"
     },
     {
       "title": "2027년 시산맥 신춘문예 공모 (계간 시산맥)",
@@ -242,6 +428,34 @@
       "benefit": "상장 및 원고료, 수상작·작가 소개, 연말 시인투데이 문학대상 후보 자격",
       "apply": "시인투데이 홈페이지(https://www.poetnews.com) 요강 참조, 문의 x001@naver.com, 접수 2027-01-01~",
       "source": "https://contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030110001&str_no=202612160050"
+    },
+    {
+      "title": "2027 시에티카 신인상 상반기 작품공모",
+      "deadline": "2027-01-25",
+      "categories": [
+        "시",
+        "소설",
+        "평론·문예지"
+      ],
+      "field": "시 10편·단편소설 2편 등",
+      "eligibility": "",
+      "benefit": "",
+      "apply": "이메일 접수 (세부 요강 미확인)",
+      "source": "https://write.sapmanri.com/c/2027-%EC%8B%9C%EC%97%90%ED%8B%B0%EC%B9%B4-%EC%8B%A0%EC%9D%B8%EC%83%81-%EC%83%81%EB%B0%98%EA%B8%B0-%EC%9E%91%ED%92%88%EA%B3%B5%EB%AA%A8-7f1731.html"
+    },
+    {
+      "title": "제5회 진주남강청소년문학상 현상 공모",
+      "deadline": "2027-01-30",
+      "categories": [
+        "시",
+        "산문·수필",
+        "아동·청소년"
+      ],
+      "field": "운문·산문",
+      "eligibility": "",
+      "benefit": "최고 50만 원으로 안내됨",
+      "apply": "이메일 접수 (세부 요강 미확인)",
+      "source": "https://write.sapmanri.com/c/%EC%A0%9C5%ED%9A%8C-%EC%A7%84%EC%A3%BC%EB%82%A8%EA%B0%95%EC%B2%AD%EC%86%8C%EB%85%84%EB%AC%B8%ED%95%99%EC%83%81-%ED%98%84%EC%83%81-%EA%B3%B5%EB%AA%A8-72cb77.html"
     },
     {
       "title": "제3회 소원문학상 (소원나무)",
@@ -326,6 +540,18 @@
       "source": "https://apply.changbi.com/contest-events/8"
     },
     {
+      "title": "제2회 한국디카시조문학상 겨울공모",
+      "deadline": "2027-01-31",
+      "categories": [
+        "시"
+      ],
+      "field": "디카시조",
+      "eligibility": "",
+      "benefit": "최고 100만 원으로 안내됨",
+      "apply": "이메일 접수 (세부 요강 미확인)",
+      "source": "https://write.sapmanri.com/c/%EC%A0%9C2%ED%9A%8C-%ED%95%9C%EA%B5%AD%EB%94%94%EC%B9%B4%EC%8B%9C%EC%A1%B0%EB%AC%B8%ED%95%99%EC%83%81-%EA%B2%A8%EC%9A%B8%EA%B3%B5%EB%AA%A8-a8e21f.html"
+    },
+    {
       "title": "제12회 투데이신문 직장인 신춘문예",
       "deadline": "2027-02-01",
       "categories": [
@@ -338,6 +564,19 @@
       "benefit": "단편소설 300만 원, 시·수필 각 150만 원",
       "apply": "우편 (한국문화콘텐츠21 사무국), 발표 2027-03 중순",
       "source": "https://m.newspic.kr/view.html?nid=2026120716291439816&pn=564"
+    },
+    {
+      "title": "제1회 해냄 청소년 인문·사회 도서 공모전 (해냄에듀)",
+      "deadline": "2027-02-04",
+      "categories": [
+        "비문학",
+        "아동·청소년"
+      ],
+      "field": "국어/역사/사회·지리/도덕·윤리·철학 청소년 도서",
+      "eligibility": "중고등학교 교사, 일반인 등 누구나 (개인/팀)",
+      "benefit": "분야별 1,000만 원, 총 4,000만 원 규모",
+      "apply": "해냄에듀 홈페이지 온라인 제출 (기획안 + 실 원고 50% 이상)",
+      "source": "https://linkareer.com/activity/332168"
     },
     {
       "title": "2027 Writing Contest (Blue Kite Publishing)",
@@ -427,6 +666,18 @@
       "source": "https://road1534.tistory.com/m/entry/2027-%ED%82%A4%EC%9C%84%EC%9B%B9%ED%88%B0-%EC%A0%9C1%ED%9A%8C-%EC%9B%B9%EC%86%8C%EC%84%A4-%EA%B3%B5%EB%AA%A0%EC%A0%84%EF%BD%9C%EC%99%84%EA%B2%B0-%EC%97%86%EC%9D%B4-%EC%9D%91%EB%AA%A8-10%ED%99%94-%EC%97%B0%EC%9E%AC-%EC%A1%B0%EA%B1%B4%C2%B7%EC%8B%A0%EC%B2%AD-%EB%B0%A9%EB%B2%95"
     },
     {
+      "title": "제2회 문학과 예술 출간 공모전",
+      "deadline": "2027-02-28",
+      "categories": [
+        "소설"
+      ],
+      "field": "단편소설 (원고지 100~150매)",
+      "eligibility": "미등단자",
+      "benefit": "",
+      "apply": "이메일 접수 (혜택 미확인)",
+      "source": "https://write.sapmanri.com/c/%EC%A0%9C2%ED%9A%8C-%EB%AC%B8%ED%95%99%EA%B3%BC-%EC%98%88%EC%88%A0-%EC%B6%9C%EA%B0%84-%EA%B3%B5%EB%AA%A8%EC%A0%84-e4b02c.html"
+    },
+    {
       "title": "GoodNovel 영감 버스 「사랑 갈아타겠습니다!」",
       "deadline": "2027-03-02",
       "categories": [
@@ -437,6 +688,33 @@
       "benefit": "조회수 8만 회 이상 작품 중 1편 1,000달러, 2만 회 달성작 300달러",
       "apply": "접수 2026-12-02~",
       "source": "https://aibookcraft.app/ko/blog/webnovel-contests"
+    },
+    {
+      "title": "2027 5·18문학상 신인상 작품 공모",
+      "deadline": "2027-03-11",
+      "categories": [
+        "평론·문예지"
+      ],
+      "field": "문학 (세부 부문은 원문 확인 필요)",
+      "eligibility": "부문별 미등단 신인",
+      "benefit": "최고 300만 원으로 안내됨",
+      "apply": "홈페이지 접수, 접수 2027-03-02~",
+      "source": "https://write.sapmanri.com/c/2027-5-18%EB%AC%B8%ED%95%99%EC%83%81-%EC%8B%A0%EC%9D%B8%EC%83%81-%EC%9E%91%ED%92%88-%EA%B3%B5%EB%AA%A8-cf5091.html"
+    },
+    {
+      "title": "해양과문학 34호 신인문학상 공모",
+      "deadline": "2027-03-15",
+      "categories": [
+        "시",
+        "산문·수필",
+        "평론·문예지",
+        "아동·청소년"
+      ],
+      "field": "해양시·시조·동시·수필 등",
+      "eligibility": "",
+      "benefit": "",
+      "apply": "이메일 접수 (세부 요강 미확인)",
+      "source": "https://write.sapmanri.com/c/%ED%95%B4%EC%96%91%EA%B3%BC%EB%AC%B8%ED%95%99-34%ED%98%B8-%EC%8B%A0%EC%9D%B8%EB%AC%B8%ED%95%99%EC%83%81-%EA%B3%B5%EB%AA%A8-9803d0.html"
     },
     {
       "title": "2027 창비청소년문학상",
@@ -507,6 +785,19 @@
       "source": "https://litmemo.com/ko/blog/novel-writing-contests"
     },
     {
+      "title": "비룡소 스토리킹 시즌2 공모",
+      "deadline": "2027-05-30",
+      "categories": [
+        "소설",
+        "아동·청소년"
+      ],
+      "field": "10~13세 대상 장르 동화 (원고지 200매 내외)",
+      "eligibility": "제한 없음",
+      "benefit": "상패와 상금 1,000만 원",
+      "apply": "비룡소 홈페이지 공모 접수 메뉴 온라인만",
+      "source": "https://artist.pages.kr/contests"
+    },
+    {
       "title": "창비신인문학상 (2027)",
       "deadline": "2027-05-31",
       "categories": [
@@ -533,6 +824,18 @@
       "source": "https://www.instagram.com/p/DgZG-Y9IBTt/"
     },
     {
+      "title": "제1회 자갈치문학상 공모",
+      "deadline": "2027-05-31",
+      "categories": [
+        "시"
+      ],
+      "field": "시 50편 안팎 (시집 분량)",
+      "eligibility": "제한 없음",
+      "benefit": "최고 1,000만 원으로 안내됨",
+      "apply": "이메일, 접수 2027-04-01~",
+      "source": "https://write.sapmanri.com/c/%EC%A0%9C1%ED%9A%8C-%EC%9E%90%EA%B0%88%EC%B9%98%EB%AC%B8%ED%95%99%EC%83%81-%EA%B3%B5%EB%AA%A8-58b49a.html"
+    },
+    {
       "title": "창비 '좋은 어린이책' 원고 공모 (2027)",
       "deadline": "2027-06-30",
       "categories": [
@@ -543,6 +846,31 @@
       "benefit": "부문별 대상 고료 2,000만 원(선인세), 단행본 출간",
       "apply": "apply.changbi.com, 접수 2027-04-01 자정 오픈~, 마감 14:59:59, 발표 2027-08-13",
       "source": "https://www.changbi.com/contest?type=2"
+    },
+    {
+      "title": "제34회 황금도깨비상 그림책 부문 (비룡소)",
+      "deadline": "2027-06-30",
+      "categories": [
+        "그림책"
+      ],
+      "field": "글·그림 완성 가제본",
+      "eligibility": "신인 및 기성 작가",
+      "benefit": "대상 상패·부상 1,000만 원(선인세), 대상작 없으면 우수상 500만 원",
+      "apply": "우편·택배만 (우체국 접수 날짜 6월 30일까지 유효)",
+      "source": "https://bir.co.kr/awards/%ed%99%a9%ea%b8%88%eb%8f%84%ea%b9%a8%eb%b9%84%ec%83%81-%ea%b7%b8%eb%9e%a8%ec%b1%85-%eb%b6%80%eb%ac%b8/"
+    },
+    {
+      "title": "제7회 비룡소 동시문학상 공모",
+      "deadline": "2027-06-30",
+      "categories": [
+        "시",
+        "아동·청소년"
+      ],
+      "field": "동시 50편 이상",
+      "eligibility": "제한 없음",
+      "benefit": "대상 상패·상금 500만 원(선인세)",
+      "apply": "우편·택배만, 마감일 소인 유효",
+      "source": "https://artist.pages.kr/contests"
     },
     {
       "title": "제1회 우리학교 청소년 문학상",
