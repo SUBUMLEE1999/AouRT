@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FACS → Rig 파라미터 시뮬레이터</title>
+<style>
+:root{color-scheme:dark;--bg:#11131a;--card:#1b1e2a;--line:#2c3042;--txt:#eef0ff;--mut:#9aa0b8;--acc:#8b7cff;--acc2:#ff8fb3}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--txt)}
+header{padding:20px 22px 6px}h1{font-size:20px;margin:0 0 6px}p{color:var(--mut);margin:0;font-size:13px;line-height:1.55}
+main{display:grid;grid-template-columns:minmax(300px,460px) 1fr;gap:16px;padding:16px 22px 26px}@media(max-width:820px){main{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+button{background:#262a3d;color:var(--txt);border:1px solid var(--line);border-radius:999px;padding:7px 13px;cursor:pointer;font-size:13px}
+button:hover{border-color:var(--acc)}button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.row{display:grid;grid-template-columns:118px 1fr 38px;align-items:center;gap:10px;margin:7px 0;font-size:12.5px}
+.row output{text-align:right;color:var(--mut);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--acc)}
+h2{font-size:13px;color:var(--mut);letter-spacing:.06em;margin:16px 0 6px;text-transform:uppercase}
+pre{background:#0d0f16;border:1px solid var(--line);border-radius:12px;padding:13px;font-size:12px;line-height:1.6;overflow:auto;margin:0}
+.expr{font-size:15px;margin:10px 0 2px}.expr b{color:var(--acc2)}
+svg{width:100%;height:auto;display:block}
+.note{font-size:12px;color:var(--mut);line-height:1.6;margin-top:12px}
+</style></head><body>
+<header><h1>FACS → Rig 파라미터 시뮬레이터</h1>
+<p>캐릭터 이미지가 없어도 오늘 만든 <code>facs-adapter.ts</code> 매핑을 바로 검증할 수 있게 만든 테스트 하네스예요. 슬라이더를 움직이면 같은 수식으로 표준 파라미터가 계산되고, 오른쪽 얼굴이 그 값대로 반응합니다.</p></header>
+<main>
+<section class="card">
+<div class="presets">
+<button id="camBtn">📷 카메라 시작</button>
+<button id="calBtn" disabled>정면 캘리브레이션</button>
+<span id="camStatus" style="font-size:12.5px;color:var(--mut);align-self:center">카메라를 켜면 실제 얼굴과 동기화됩니다. 영상은 브라우저 안에서만 처리돼요.</span>
+</div>
+<video id="cam" autoplay playsinline muted style="width:100%;border-radius:12px;transform:scaleX(-1);display:none;background:#000"></video>
+<div class="presets" id="presets"></div>
+<div id="sliders"></div>
+<h2>Head / Gaze</h2><div id="pose"></div>
+<p class="note">깜빡임(AU45)은 스무딩을 우회하는 설정을 반영해 눈 개폐만 빠르게 반응합니다. 나머지 값은 지수 스무딩(α=0.35)으로 지터를 줄여요. 프리셋의 “말하기”는 AU25/26을 흔들어 립싱크 범위를 확인합니다.</p>
+</section>
+<section class="card">
+<svg viewBox="0 0 400 400" aria-label="파라미터 반응 얼굴">
+ <g id="head">
+  <ellipse cx="200" cy="205" rx="118" ry="132" fill="#f6d7c3"/>
+  <path d="M82 190 Q78 62 200 58 Q322 62 318 190 Q300 105 200 100 Q100 105 82 190Z" fill="#4a3a6b"/>
+  <ellipse id="cheekL" cx="132" cy="252" rx="26" ry="13" fill="#ff9db8" opacity="0"/>
+  <ellipse id="cheekR" cx="268" cy="252" rx="26" ry="13" fill="#ff9db8" opacity="0"/>
+  <g id="browL"><path d="M112 176 Q140 164 168 176" stroke="#3a2c4f" stroke-width="7" fill="none" stroke-linecap="round"/></g>
+  <g id="browR"><path d="M232 176 Q260 164 288 176" stroke="#3a2c4f" stroke-width="7" fill="none" stroke-linecap="round"/></g>
+  <g id="eyeL"><ellipse cx="140" cy="212" rx="24" ry="26" fill="#fff"/><circle id="irisL" cx="140" cy="212" r="12" fill="#5b4bc4"/><circle cx="144" cy="207" r="4" fill="#fff"/></g>
+  <g id="eyeR"><ellipse cx="260" cy="212" rx="24" ry="26" fill="#fff"/><circle id="irisR" cx="260" cy="212" r="12" fill="#5b4bc4"/><circle cx="264" cy="207" r="4" fill="#fff"/></g>
+  <path d="M200 228 Q194 250 202 256" stroke="#d99f7e" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <path id="mouth" d="M168 292 Q200 292 232 292" stroke="#b5526b" stroke-width="6" fill="#7c2d42" stroke-linecap="round"/>
+ </g>
+</svg>
+<div class="expr">expression: <b id="expr">neutral</b></div>
+<pre id="out"></pre>
+</section>
+</main>
+<script>
+// facs-adapter.ts 와 동일한 매핑
+const clamp=(v,lo,hi)=>Math.min(hi,Math.max(lo,v));
+const AUS=[[1,"안쪽 눈썹 ↑"],[2,"바깥 눈썹 ↑"],[4,"눈썹 내림"],[5,"윗눈꺼풀 ↑"],[6,"볼 ↑ (웃는 눈)"],[7,"눈꺼풀 조임"],[12,"입꼬리 ↑"],[15,"입꼬리 ↓"],[20,"입 옆으로"],[23,"입술 조임"],[25,"입술 벌어짐"],[26,"턱 내림"],[27,"입 크게 벌림"],[43,"눈 감음"],[45,"깜빡임"]];
+const state={au:{},head:{yaw:0,pitch:0,roll:0},gaze:{x:0,y:0}};
+AUS.forEach(([n])=>state.au["AU"+n]=0);
+function facsToRigParams(f){
+  const au=n=>clamp(f.au["AU"+n]??0,0,1);
+  const eyeOpen=clamp(1+0.3*au(5)-0.5*au(7)-au(43)-au(45),0,1.2);
+  const browY=clamp(au(1)+au(2)-au(4),-1,1);
+  const browAngle=clamp(-au(4)+0.5*au(1),-1,1);
+  const mouthOpen=clamp(0.6*au(25)+au(26)+0.7*au(27)-0.4*au(23),0,1);
+  const mouthForm=clamp(au(12)-au(15)+0.3*au(20),-1,1);
+  const cheek=clamp(au(6)+0.5*au(12),0,1);
+  const expression=(au(12)>0.5&&au(6)>0.3)?"happy":(au(5)>0.5&&au(26)>0.4)?"surprised":(au(4)>0.5&&au(23)>0.3)?"angry":(au(15)>0.4&&au(1)>0.3)?"sad":"neutral";
+  return{ParamAngleX:clamp(f.head.yaw,-30,30),ParamAngleY:clamp(f.head.pitch,-25,25),ParamAngleZ:clamp(f.head.roll,-20,20),
+    ParamEyeOpenL:eyeOpen,ParamEyeOpenR:eyeOpen,ParamEyeBallX:clamp(f.gaze.x,-1,1),ParamEyeBallY:clamp(f.gaze.y,-1,1),
+    ParamBrowLY:browY,ParamBrowRY:browY,ParamBrowLAngle:browAngle,ParamBrowRAngle:-browAngle,
+    ParamMouthOpenY:mouthOpen,ParamMouthForm:mouthForm,ParamCheek:cheek,expression};
+}
+let prev=null,talkTimer=null;
+function render(){
+  const next=facsToRigParams(state);let p=next;
+  if(prev){p={...next};for(const k in next){if(typeof next[k]==="number"){const fast=k.startsWith("ParamEyeOpen");p[k]=prev[k]+(next[k]-prev[k])*(fast?0.8:0.35);}}}
+  prev=p;
+  const $=id=>document.getElementById(id);
+  $("head").setAttribute("transform",`translate(${p.ParamAngleX*0.7} ${p.ParamAngleY*0.6}) rotate(${p.ParamAngleZ} 200 205)`);
+  const sy=Math.max(0.04,p.ParamEyeOpenL);
+  $("eyeL").setAttribute("transform",`translate(140 212) scale(1 ${sy}) translate(-140 -212)`);
+  $("eyeR").setAttribute("transform",`translate(260 212) scale(1 ${Math.max(0.04,p.ParamEyeOpenR)}) translate(-260 -212)`);
+  $("irisL").setAttribute("cx",140+p.ParamEyeBallX*9);$("irisL").setAttribute("cy",212-p.ParamEyeBallY*7);
+  $("irisR").setAttribute("cx",260+p.ParamEyeBallX*9);$("irisR").setAttribute("cy",212-p.ParamEyeBallY*7);
+  $("browL").setAttribute("transform",`translate(0 ${-p.ParamBrowLY*13}) rotate(${p.ParamBrowLAngle*14} 140 176)`);
+  $("browR").setAttribute("transform",`translate(0 ${-p.ParamBrowRY*13}) rotate(${p.ParamBrowRAngle*14} 260 176)`);
+  $("cheekL").setAttribute("opacity",p.ParamCheek*0.75);$("cheekR").setAttribute("opacity",p.ParamCheek*0.75);
+  const mo=p.ParamMouthOpenY,mf=p.ParamMouthForm,w=32+Math.abs(mf)*10,cy=292+mf*16;
+  $("mouth").setAttribute("d",mo>0.04?`M${200-w} 290 Q200 ${290+mo*52} ${200+w} 290 Q200 ${290+mo*10} ${200-w} 290Z`:`M${200-w} ${292-mf*6} Q200 ${cy} ${200+w} ${292-mf*6}`);
+  $("expr").textContent=p.expression;
+  $("out").textContent=JSON.stringify(Object.fromEntries(Object.entries(p).map(([k,v])=>[k,typeof v==="number"?+v.toFixed(3):v])),null,2);
+}
+function slider(parent,label,min,max,step,get,set){
+  const row=document.createElement("div");row.className="row";
+  row.innerHTML=`<span>${label}</span><input type="range" min="${min}" max="${max}" step="${step}" value="${get()}"><output>${(+get()).toFixed(2)}</output>`;
+  const inp=row.querySelector("input"),out=row.querySelector("output");
+  inp.oninput=()=>{set(+inp.value);out.textContent=(+inp.value).toFixed(2);render();};
+  row.refresh=()=>{inp.value=get();out.textContent=(+get()).toFixed(2);};
+  parent.appendChild(row);return row;
+}
+const rows=[];
+AUS.forEach(([n,name])=>rows.push(slider(document.getElementById("sliders"),`AU${n} ${name}`,0,1,0.01,()=>state.au["AU"+n],v=>state.au["AU"+n]=v)));
+[["yaw (좌우)",-30,30,()=>state.head.yaw,v=>state.head.yaw=v],["pitch (상하)",-25,25,()=>state.head.pitch,v=>state.head.pitch=v],["roll (기울기)",-20,20,()=>state.head.roll,v=>state.head.roll=v],["gaze X",-1,1,()=>state.gaze.x,v=>state.gaze.x=v],["gaze Y",-1,1,()=>state.gaze.y,v=>state.gaze.y=v]]
+ .forEach(([l,mi,ma,g,s])=>rows.push(slider(document.getElementById("pose"),l,mi,ma,mi<-1?1:0.01,g,s)));
+const PRESETS={"중립":{},"웃음":{AU6:.8,AU12:.9,AU25:.25},"놀람":{AU1:.7,AU2:.7,AU5:.9,AU26:.7,AU27:.4},"화남":{AU4:.9,AU7:.6,AU23:.8},"슬픔":{AU1:.7,AU4:.35,AU15:.8},"깜빡임":{AU45:1}};
+const pbox=document.getElementById("presets");
+function applyPreset(obj){AUS.forEach(([n])=>state.au["AU"+n]=obj["AU"+n]??0);rows.forEach(r=>r.refresh());for(let i=0;i<6;i++)render();}
+Object.entries(PRESETS).forEach(([name,obj])=>{const b=document.createElement("button");b.textContent=name;b.onclick=()=>{stopTalk();applyPreset(obj);if(name==="깜빡임")setTimeout(()=>applyPreset({}),260);};pbox.appendChild(b);});
+const tb=document.createElement("button");tb.textContent="말하기 ▶";
+function stopTalk(){if(talkTimer){clearInterval(talkTimer);talkTimer=null;tb.textContent="말하기 ▶";tb.classList.remove("on");}}
+tb.onclick=()=>{if(talkTimer){stopTalk();applyPreset({});return;}tb.textContent="말하기 ■";tb.classList.add("on");let t=0;
+ talkTimer=setInterval(()=>{t+=0.35;state.au.AU25=0.35+0.3*Math.abs(Math.sin(t*2.1));state.au.AU26=0.3+0.35*Math.abs(Math.sin(t*1.7+1));state.au.AU12=0.25;rows.forEach(r=>r.refresh());render();},90);};
+pbox.appendChild(tb);
+render();
+</script>
+<script>
+// 카메라 -> MediaPipe FaceLandmarker blendshapes -> FACS AU -> 기존 어댑터/렌더
+// 버튼 핸들러는 classic script에 둔다: CDN import가 실패해도 버튼과 오류 표시가 살아 있어야 한다.
+(function(){
+const $=id=>document.getElementById(id);
+const video=$("cam"), btn=$("camBtn"), cal=$("calBtn"), status=$("camStatus");
+let landmarker=null, stream=null, raf=0, lastVideoTime=-1, zero={yaw:0,pitch:0,roll:0}, lastPose={yaw:0,pitch:0,roll:0};
+const avg=(b,...names)=>names.reduce((s,n)=>s+(b[n]??0),0)/names.length;
+function diag(){
+  const parts=[location.protocol, window.isSecureContext?"secure":"NOT-secure",
+    navigator.mediaDevices?.getUserMedia?"getUserMedia OK":"getUserMedia 없음"];
+  return parts.join(" · ");
+}
+status.textContent="카메라를 켜면 실제 얼굴과 동기화됩니다. 영상은 브라우저 안에서만 처리돼요. ["+diag()+"]";
+if(!window.isSecureContext || !navigator.mediaDevices?.getUserMedia){
+  status.textContent="⚠️ 이 화면에서는 카메라를 열 수 없어요 ["+diag()+"]. 첨부 미리보기/file://에서는 브라우저가 카메라를 막습니다. PC에서 로컬 서버(localhost)로 열거나 https 페이지에서 열어주세요.";
+}
+function blendshapesToState(cats, matrix){
+  const b={}; cats.forEach(c=>b[c.categoryName]=c.score);
+  const jaw=b.jawOpen??0, blink=avg(b,"eyeBlinkLeft","eyeBlinkRight");
+  Object.assign(state.au,{
+    AU1:b.browInnerUp??0, AU2:avg(b,"browOuterUpLeft","browOuterUpRight"),
+    AU4:avg(b,"browDownLeft","browDownRight"), AU5:avg(b,"eyeWideLeft","eyeWideRight"),
+    AU6:avg(b,"cheekSquintLeft","cheekSquintRight"), AU7:avg(b,"eyeSquintLeft","eyeSquintRight"),
+    AU12:avg(b,"mouthSmileLeft","mouthSmileRight"), AU15:avg(b,"mouthFrownLeft","mouthFrownRight"),
+    AU20:avg(b,"mouthStretchLeft","mouthStretchRight"),
+    AU23:Math.max(avg(b,"mouthPressLeft","mouthPressRight"), b.mouthClose??0),
+    AU25:clamp(jaw*0.8,0,1), AU26:jaw, AU27:clamp((jaw-0.55)*2.2,0,1), AU43:0, AU45:blink,
+  });
+  state.gaze.x=clamp((avg(b,"eyeLookInLeft","eyeLookOutRight")-avg(b,"eyeLookOutLeft","eyeLookInRight"))*1.6,-1,1);
+  state.gaze.y=clamp((avg(b,"eyeLookUpLeft","eyeLookUpRight")-avg(b,"eyeLookDownLeft","eyeLookDownRight"))*1.6,-1,1);
+  if(matrix?.data){
+    const m=matrix.data;
+    const yaw=Math.atan2(-m[8],m[10])*180/Math.PI;
+    const pitch=Math.atan2(m[9],Math.hypot(m[8],m[10]))*180/Math.PI;
+    const roll=Math.atan2(m[4],m[5])*180/Math.PI;
+    lastPose={yaw,pitch,roll};
+    state.head.yaw=clamp(-(yaw-zero.yaw),-30,30);
+    state.head.pitch=clamp(pitch-zero.pitch,-25,25);
+    state.head.roll=clamp(-(roll-zero.roll),-20,20);
+  }
+  rows.forEach(r=>r.refresh()); render();
+}
+function loop(){
+  if(!stream) return;
+  if(video.currentTime!==lastVideoTime && video.readyState>=2){
+    lastVideoTime=video.currentTime;
+    try{
+      const res=landmarker.detectForVideo(video, performance.now());
+      if(res.faceBlendshapes?.length){
+        blendshapesToState(res.faceBlendshapes[0].categories, res.facialTransformationMatrixes?.[0]);
+        status.textContent="동기화 중 — 표정·깜빡임·입·고개·시선이 실시간 반영됩니다.";
+      } else status.textContent="얼굴을 찾는 중… 카메라 정면을 봐주세요.";
+    }catch(e){ status.textContent="인식 오류: "+e.name+" "+e.message; }
+  }
+  raf=requestAnimationFrame(loop);
+}
+btn.onclick=async()=>{
+  if(stream){ stream.getTracks().forEach(t=>t.stop()); stream=null; cancelAnimationFrame(raf);
+    video.style.display="none"; btn.textContent="📷 카메라 시작"; cal.disabled=true;
+    status.textContent="카메라를 껐어요. ["+diag()+"]"; return; }
+  try{
+    stopTalk();
+    if(!navigator.mediaDevices?.getUserMedia) throw new Error("getUserMedia를 쓸 수 없는 환경입니다 ["+diag()+"]");
+    status.textContent="1/3 카메라 권한 요청 중… 브라우저 팝업에서 허용해주세요.";
+    stream=await navigator.mediaDevices.getUserMedia({video:{width:640,height:480,facingMode:"user"},audio:false});
+    video.srcObject=stream; video.style.display="block";
+    await video.play();
+    status.textContent="2/3 MediaPipe 모듈 로딩 중…";
+    const vision=await import("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs");
+    if(!landmarker){
+      status.textContent="3/3 얼굴 모델 로딩 중… (첫 실행은 몇 초 걸려요)";
+      const fileset=await vision.FilesetResolver.forVisionTasks("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm");
+      const opts=delegate=>({baseOptions:{modelAssetPath:"https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task",delegate},
+        runningMode:"VIDEO",numFaces:1,outputFaceBlendshapes:true,outputFacialTransformationMatrixes:true});
+      const first=/Android|iPhone|iPad/i.test(navigator.userAgent)?"CPU":"GPU";
+      const second=first==="CPU"?"GPU":"CPU";
+      try{ landmarker=await vision.FaceLandmarker.createFromOptions(fileset,opts(first)); }
+      catch(e){ status.textContent=first+" 실패, "+second+"로 재시도 중… ("+e.message+")";
+        landmarker=await vision.FaceLandmarker.createFromOptions(fileset,opts(second)); }
+    }
+    btn.textContent="카메라 끄기"; cal.disabled=false; loop();
+  }catch(e){
+    if(stream){ stream.getTracks().forEach(t=>t.stop()); stream=null; video.style.display="none"; }
+    status.textContent="카메라 연결 실패 ["+diag()+"]: "+(e.name?e.name+" — ":"")+e.message;
+  }
+};
+cal.onclick=()=>{ zero={...lastPose}; status.textContent="지금 자세를 정면(0°)으로 맞췄어요."; };
+})();
+</script></body></html>
