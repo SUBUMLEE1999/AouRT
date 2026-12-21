@@ -61,8 +61,12 @@ h2.section:first-of-type{margin-top:0}
 dl{margin:10px 0 0;display:grid;grid-template-columns:52px 1fr;gap:3px 12px;font-size:.93rem}
 dt{color:var(--muted);font-weight:600}
 dd{margin:0;overflow-wrap:anywhere}
-.source{margin-top:12px;font-size:.9rem}
-.source a{color:var(--accent)}
+.source{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn-original{display:inline-block;background:var(--accent);color:#fff;font-weight:700;
+  font-size:.92rem;padding:9px 16px;border-radius:10px;text-decoration:none}
+.btn-original:hover{filter:brightness(1.08)}
+.source .sub{color:var(--accent);font-size:.88rem;text-decoration:none}
+.source .sub:hover{text-decoration:underline}
 .empty{color:var(--muted);padding:28px 0;text-align:center}
 footer{margin-top:52px;color:var(--muted);font-size:.85rem;text-align:center}
 @media (max-width:560px){
@@ -130,8 +134,12 @@ function cardHTML(c){
   var tags = (c.categories || []).map(function(t){
     return '<span class="tag">' + esc(t) + "</span>";
   }).join("");
-  var source = c.source
-    ? '<p class="source"><a href="' + esc(c.source) + '" target="_blank" rel="noopener">출처 / 공고 보기 ↗</a></p>'
+  var original = c.original || c.source;
+  var source = original
+    ? '<p class="source"><a class="btn-original" href="' + esc(original) + '" target="_blank" rel="noopener">모집공고 원문 보기 ↗</a>'
+      + (c.original && c.source && c.original !== c.source
+          ? '<a class="sub" href="' + esc(c.source) + '" target="_blank" rel="noopener">출처 세부 페이지</a>' : "")
+      + "</p>"
     : "";
   return '<article class="card' + (urgent ? " urgent" : "") + (closed ? " closed" : "") + '">'
     + '<div class="card-top"><h3>' + esc(c.title) + "</h3>"
