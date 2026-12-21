@@ -3,38 +3,60 @@
 <title>FACS → Rig 파라미터 시뮬레이터</title>
 <style>
 :root{color-scheme:dark;--bg:#11131a;--card:#1b1e2a;--line:#2c3042;--txt:#eef0ff;--mut:#9aa0b8;--acc:#8b7cff;--acc2:#ff8fb3}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--txt)}
-header{padding:20px 22px 6px}h1{font-size:20px;margin:0 0 6px}p{color:var(--mut);margin:0;font-size:13px;line-height:1.55}
-main{display:grid;grid-template-columns:minmax(300px,460px) 1fr;gap:16px;padding:16px 22px 26px}@media(max-width:820px){main{grid-template-columns:1fr}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
-.presets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
-button{background:#262a3d;color:var(--txt);border:1px solid var(--line);border-radius:999px;padding:7px 13px;cursor:pointer;font-size:13px}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--txt);height:100dvh;overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+header{padding:10px 16px 4px;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+h1{font-size:17px;margin:0}
+header p{color:var(--mut);margin:0;font-size:12px}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;padding:8px 16px;min-height:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+#camStatus{font-size:12px;color:var(--mut);flex:1;min-width:180px}
+button{background:#262a3d;color:var(--txt);border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer;font-size:12.5px}
 button:hover{border-color:var(--acc)}button.on{background:var(--acc);border-color:var(--acc);color:#fff}
-.row{display:grid;grid-template-columns:118px 1fr 38px;align-items:center;gap:10px;margin:7px 0;font-size:12.5px}
+button:disabled{opacity:.45;cursor:default}
+.videoWrap{flex:1;min-height:0;background:#000;border-radius:12px;overflow:hidden;display:flex}
+video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1);display:block}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.rigWrap{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;position:relative}
+svg{width:100%;height:100%;display:block}
+.expr{position:absolute;top:2px;left:4px;font-size:14px;background:rgba(13,15,22,.65);padding:4px 10px;border-radius:999px}
+.expr b{color:var(--acc2)}
+footer{margin:0 16px 12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:18px;max-height:32dvh;overflow:hidden}
+footer h2{font-size:11px;color:var(--mut);letter-spacing:.06em;margin:0 0 6px;text-transform:uppercase}
+#sliders{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:16px}
+#pose{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:16px;margin-top:2px}
+.row{display:grid;grid-template-columns:96px minmax(0,1fr) 34px;align-items:center;gap:6px;margin:2px 0;font-size:11.5px;white-space:nowrap}
 .row output{text-align:right;color:var(--mut);font-variant-numeric:tabular-nums}
-input[type=range]{width:100%;accent-color:var(--acc)}
-h2{font-size:13px;color:var(--mut);letter-spacing:.06em;margin:16px 0 6px;text-transform:uppercase}
-pre{background:#0d0f16;border:1px solid var(--line);border-radius:12px;padding:13px;font-size:12px;line-height:1.6;overflow:auto;margin:0}
-.expr{font-size:15px;margin:10px 0 2px}.expr b{color:var(--acc2)}
-svg{width:100%;height:auto;display:block}
-.note{font-size:12px;color:var(--mut);line-height:1.6;margin-top:12px}
+input[type=range]{width:100%;accent-color:var(--acc);height:14px;margin:0}
+#out{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 14px;font-size:11.5px;font-variant-numeric:tabular-nums}
+#out span{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid rgba(255,255,255,.05);padding:1px 0}
+#out b{color:var(--mut);font-weight:500}
+.metricsCol{min-height:0;overflow:auto;scrollbar-width:thin}
+@media(max-width:900px){
+ header p{display:none}
+ main{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:6px 10px;gap:8px}
+ footer{margin:0 10px 10px;grid-template-columns:1fr;max-height:38dvh;overflow:auto}
+ #sliders,#pose{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .row{grid-template-columns:82px minmax(0,1fr) 32px}
+}
 </style></head><body>
 <header><h1>FACS → Rig 파라미터 시뮬레이터</h1>
-<p>캐릭터 이미지가 없어도 오늘 만든 <code>facs-adapter.ts</code> 매핑을 바로 검증할 수 있게 만든 테스트 하네스예요. 슬라이더를 움직이면 같은 수식으로 표준 파라미터가 계산되고, 오른쪽 얼굴이 그 값대로 반응합니다.</p></header>
+<p>카메라 얼굴 → FACS AU → 표준 Rig 파라미터 실시간 검증</p></header>
 <main>
 <section class="card">
-<div class="presets">
+<div class="controls">
 <button id="camBtn">📷 카메라 시작</button>
 <button id="calBtn" disabled>정면 캘리브레이션</button>
-<span id="camStatus" style="font-size:12.5px;color:var(--mut);align-self:center">카메라를 켜면 실제 얼굴과 동기화됩니다. 영상은 브라우저 안에서만 처리돼요.</span>
+<span id="camStatus">카메라를 켜면 실제 얼굴과 동기화됩니다. 영상은 브라우저 안에서만 처리돼요.</span>
 </div>
-<video id="cam" autoplay playsinline muted style="width:100%;border-radius:12px;transform:scaleX(-1);display:none;background:#000"></video>
+<div class="videoWrap"><video id="cam" autoplay playsinline muted></video></div>
 <div class="presets" id="presets"></div>
-<div id="sliders"></div>
-<h2>Head / Gaze</h2><div id="pose"></div>
-<p class="note">깜빡임(AU45)은 스무딩을 우회하는 설정을 반영해 눈 개폐만 빠르게 반응합니다. 나머지 값은 지수 스무딩(α=0.35)으로 지터를 줄여요. 프리셋의 “말하기”는 AU25/26을 흔들어 립싱크 범위를 확인합니다.</p>
 </section>
 <section class="card">
+<div class="rigWrap">
+<div class="expr">expression: <b id="expr">neutral</b></div>
 <svg viewBox="0 0 400 400" aria-label="파라미터 반응 얼굴">
  <g id="head">
   <ellipse cx="200" cy="205" rx="118" ry="132" fill="#f6d7c3"/>
@@ -49,10 +71,13 @@ svg{width:100%;height:auto;display:block}
   <path id="mouth" d="M168 292 Q200 292 232 292" stroke="#b5526b" stroke-width="6" fill="#7c2d42" stroke-linecap="round"/>
  </g>
 </svg>
-<div class="expr">expression: <b id="expr">neutral</b></div>
-<pre id="out"></pre>
+</div>
 </section>
 </main>
+<footer>
+<div class="metricsCol"><h2>FACS AU / Head / Gaze 반영도</h2><div id="sliders"></div><div id="pose"></div></div>
+<div class="metricsCol"><h2>Rig 파라미터</h2><div id="out"></div></div>
+</footer>
 <script>
 // facs-adapter.ts 와 동일한 매핑
 const clamp=(v,lo,hi)=>Math.min(hi,Math.max(lo,v));
@@ -91,7 +116,7 @@ function render(){
   const mo=p.ParamMouthOpenY,mf=p.ParamMouthForm,w=32+Math.abs(mf)*10,cy=292+mf*16;
   $("mouth").setAttribute("d",mo>0.04?`M${200-w} 290 Q200 ${290+mo*52} ${200+w} 290 Q200 ${290+mo*10} ${200-w} 290Z`:`M${200-w} ${292-mf*6} Q200 ${cy} ${200+w} ${292-mf*6}`);
   $("expr").textContent=p.expression;
-  $("out").textContent=JSON.stringify(Object.fromEntries(Object.entries(p).map(([k,v])=>[k,typeof v==="number"?+v.toFixed(3):v])),null,2);
+  $("out").innerHTML=Object.entries(p).filter(([k])=>k!=="expression").map(([k,v])=>`<span><b>${k.replace("Param","")}</b>${typeof v==="number"?v.toFixed(3):v}</span>`).join("");
 }
 function slider(parent,label,min,max,step,get,set){
   const row=document.createElement("div");row.className="row";
@@ -175,14 +200,14 @@ function loop(){
 }
 btn.onclick=async()=>{
   if(stream){ stream.getTracks().forEach(t=>t.stop()); stream=null; cancelAnimationFrame(raf);
-    video.style.display="none"; btn.textContent="📷 카메라 시작"; cal.disabled=true;
+    video.srcObject=null; btn.textContent="📷 카메라 시작"; cal.disabled=true;
     status.textContent="카메라를 껐어요. ["+diag()+"]"; return; }
   try{
     stopTalk();
     if(!navigator.mediaDevices?.getUserMedia) throw new Error("getUserMedia를 쓸 수 없는 환경입니다 ["+diag()+"]");
     status.textContent="1/3 카메라 권한 요청 중… 브라우저 팝업에서 허용해주세요.";
     stream=await navigator.mediaDevices.getUserMedia({video:{width:640,height:480,facingMode:"user"},audio:false});
-    video.srcObject=stream; video.style.display="block";
+    video.srcObject=stream;
     await video.play();
     status.textContent="2/3 MediaPipe 모듈 로딩 중…";
     const vision=await import("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs");
@@ -199,7 +224,7 @@ btn.onclick=async()=>{
     }
     btn.textContent="카메라 끄기"; cal.disabled=false; loop();
   }catch(e){
-    if(stream){ stream.getTracks().forEach(t=>t.stop()); stream=null; video.style.display="none"; }
+    if(stream){ stream.getTracks().forEach(t=>t.stop()); stream=null; video.srcObject=null; }
     status.textContent="카메라 연결 실패 ["+diag()+"]: "+(e.name?e.name+" — ":"")+e.message;
   }
 };
