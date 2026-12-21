@@ -140,7 +140,9 @@ function cardHTML(c){
     + "</div>"
     + (tags ? '<div class="tags">' + tags + "</div>" : "")
     + "<dl>"
+    + row("주최", c.organizer)
     + row("분야", c.field)
+    + row("세부 내용", c.detail)
     + row("자격", c.eligibility)
     + row("혜택", c.benefit)
     + row("접수", c.apply)
