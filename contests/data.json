@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22 00:00",
+  "updated": "2026-12-22 12:00",
   "contests": [
     {
       "title": "우리 삶 속의 ⌜생명과 돌봄⌟ 이야기 공모전 (가톨릭꽃동네대학교)",
@@ -70,7 +70,9 @@
       "eligibility": "신인·기성 누구나",
       "benefit": "최고 300만 원으로 안내됨",
       "apply": "이메일, 접수 2026-12-01~",
-      "source": "https://write.sapmanri.com/c/2027-%EB%94%94%EC%B9%B4%EC%8B%9C-%EC%8B%A0%EC%B6%98%EB%AC%B8%EC%98%88-%EC%9E%91%ED%92%90%EB%AA%A8%EC%A7%91-8d0227.html"
+      "source": "https://write.sapmanri.com/c/2027-%EB%94%94%EC%B9%B4%EC%8B%9C-%EC%8B%A0%EC%B6%98%EB%AC%B8%EC%98%88-%EC%9E%91%ED%92%90%EB%AA%A8%EC%A7%91-8d0227.html",
+      "detail": "신인·기성 구분 없이 디카시 5편을 신청서와 함께 이메일로 응모하는 공모전이다. 미발표 창작물을 대상으로 하며, 디카시문학대상 1명에게 상금 300만 원을 수여한다.",
+      "original": "http://dicapoemjournal.com/news/396"
     },
     {
       "title": "2027 문학동아 신인상 공모",
@@ -98,7 +100,9 @@
       "eligibility": "연령·수상 이력 제한 없이 누구나",
       "benefit": "출간 + 50부 해당 인세 선지급으로 안내됨",
       "apply": "월간 공모, 매월 마지막 날 마감",
-      "source": "https://www.joongbu.ac.kr/board.es?mid=g10502000000&bid=0201&act=view&list_no=360048&tag=&nPage=1"
+      "source": "https://www.joongbu.ac.kr/board.es?mid=g10502000000&bid=0201&act=view&list_no=360048&tag=&nPage=1",
+      "detail": "주제 제한 없이 누구나 응모할 수 있는 월간 창작그림책 공모로, 펼침 16장 이상의 더미북 부문과 스케치·아이디어 단계의 미완성 원고 부문으로 나뉜다. 선정작은 그림책으로 출간되며 50부 상당의 인세를 미리 지급하고 정가의 10%를 인세로 지급한다.",
+      "original": "https://www.sisihan.com/2027%eb%85%84-1%ec%9b%94-%ec%8b%9c%ec%8b%9c%ed%95%9c%ec%b0%bd%ec%9e%91%ea%b7%b8%eb%a6%bc%ec%b1%85-%ea%b3%b5%eb%aa%a8%ec%a0%84%ec%9d%84-%ea%b0%9c%ec%b5%9c%ed%95%a9%eb%8b%88%eb%8b%a4/"
     },
     {
       "title": "2027년도 제8회 미니픽션 신인상 공모",
@@ -125,7 +129,9 @@
       "eligibility": "만 19~29세 서울/경기 청년",
       "benefit": "대상 25만 원, 최우수상 각 10만 원 등, 수상작 웹드라마 제작 게시",
       "apply": "구글폼, 기간 2026-12-01~31",
-      "source": "https://www.all-con.co.kr/view/contest/545734?device=mobile"
+      "source": "https://www.all-con.co.kr/view/contest/545734?device=mobile",
+      "detail": "미래의 내가 보낸 편지를 소재로 자유롭게 이야기를 만드는 창작 스토리 공모로, 만 19~29세 서울·경기 청년이 구글폼으로 응모한다. 대상 25만 원 등 총 60만 원 규모의 시상이 있으며, 수상 에피소드는 웹드라마 제작에 활용된다.",
+      "original": "https://forms.gle/FezN9gdCq6k3WgUFA"
     },
     {
       "title": "동시 먹는 달팽이 신인추천작 공모",
@@ -153,7 +159,8 @@
       "eligibility": "출간 이력 무관, 미발표 창작물, 중복 응모 불가, AI 사용 금지",
       "benefit": "대상 1명 상금 1,000만 원 + 소소한설 시리즈 출간 (2027-09 예정)",
       "apply": "이메일 2022dsbook@naver.com (신청서: blog.naver.com/deuksoobook), 마감 24:00",
-      "source": "https://www.instagram.com/p/Dfd0wSjoB4b/"
+      "source": "https://www.instagram.com/p/Dfd0wSjoB4b/",
+      "detail": "등단 여부와 관계없이 응모할 수 있는 단편소설 공모로, 편당 원고지 20~30매 분량의 짧은 소설 20~25편을 한 묶음으로 이메일 제출한다. 당선자 1명에게 상금 1,000만 원과 함께 '소소한설 시리즈'로의 출간 기회가 주어진다."
     },
     {
       "title": "제1회 푸슐랭 짧은 글 공모전",
@@ -180,7 +187,9 @@
       "eligibility": "미등단 신인 또는 기성 작가",
       "benefit": "대상 1편 상금 2,000만 원(선인세)",
       "apply": "사계절출판사 홈페이지 온라인 접수, 발표 2027-02 말",
-      "source": "https://www.instagram.com/p/DhB1zsojwuF/"
+      "source": "https://www.instagram.com/p/DhB1zsojwuF/",
+      "detail": "신인·기성 작가 모두 응모할 수 있으며, 단행본 한 권 분량인 원고지 500매 내외의 청소년 장편소설 또는 소설집을 모집한다. 대상 1편에게 선인세 2,000만 원을 지급하고 사계절출판사 홈페이지에서 온라인으로 접수한다.",
+      "original": "https://www.sakyejul.net/bbs/m/mcb_data_view.php?type=mcb&ep=ep993587793575e55ff04653&gp=all&item=md7521927669a7ea24b6b98"
     },
     {
       "title": "제2회 달리 그림책&동화책 공모전 (달리출판사)",
@@ -193,7 +202,9 @@
       "eligibility": "",
       "benefit": "당선작 1편당 선인세 500만 원 (부문별 1~2편)",
       "apply": "발표 2027-02-05 예정",
-      "source": "https://www.threads.com/@dahli_books/post/DgZKLxvIwHX"
+      "source": "https://www.threads.com/@dahli_books/post/DgZKLxvIwHX",
+      "detail": "신인·기성 누구나, 글·그림 공동 창작도 응모할 수 있으며 창작 그림책은 더미북 PDF로, 창작 동화책은 원고지 80~200매 분량으로 이메일 제출한다. 부문별 당선작 1~2편을 단행본으로 출간하고 편당 선인세 500만 원을 지급한다.",
+      "original": "https://www.threads.com/@dahli_books/post/DgZKLxvIwHX"
     },
     {
       "title": "제2회 외황강 문학상 장편소설 전국 공모전 (울산 남구)",
@@ -253,7 +264,9 @@
       "eligibility": "",
       "benefit": "부문별 대상 1편 1,000만 원, 우수상 1편 500만 원 (선인세 포함), 단행본 출간",
       "apply": "마감 18:00 (그림책 부문은 마감일 소인 유효), 발표 2027-03경",
-      "source": "https://www.threads.com/@newspaper.munhak/post/DgmrHD9kjMc"
+      "source": "https://www.threads.com/@newspaper.munhak/post/DgmrHD9kjMc",
+      "detail": "만 18세 이상이면 신인·기성 구분 없이 응모할 수 있으며, 교양(논픽션) 원고지 300매 내외, 만 3~5세 대상 그림책 더미북, 장편 동화 원고지 80~300매의 세 부문으로 모집한다. 부문별 대상 1편에 선인세 포함 1,000만 원, 우수상 1편에 500만 원을 지급하며 그림책 부문은 메일과 출력 더미북 우편 접수를 모두 마쳐야 한다.",
+      "original": "https://www.bearbooks.co.kr/contact/notice_view.php?bbs_idx=1538"
     },
     {
       "title": "한국소설가협회 한국소설신인상",
@@ -265,7 +278,8 @@
       "eligibility": "",
       "benefit": "상패·고료·작품 게재로 안내됨 (금액 미확인)",
       "apply": "이메일 접수 (세부 요강 미확인)",
-      "source": "https://write.sapmanri.com/c/%ED%95%9C%EA%B5%AD%EC%86%8C%EC%84%A4%EA%B0%80%ED%98%8C%ED%9A%8C-%ED%95%9C%EA%B5%AD%EC%86%8C%EC%84%A4%EC%8B%A0%EC%9D%B8%EC%83%81-aca4f8.html"
+      "source": "https://write.sapmanri.com/c/%ED%95%9C%EA%B5%AD%EC%86%8C%EC%84%A4%EA%B0%80%ED%98%8C%ED%9A%8C-%ED%95%9C%EA%B5%AD%EC%86%8C%EC%84%A4%EC%8B%A0%EC%9D%B8%EC%83%81-aca4f8.html",
+      "detail": "단편소설 원고지 80매 내외 또는 중편소설 180매 내외를 모집하는 신인상이다. 당선자에게는 상패와 고료, 기성작가 대우와 작품 게재 기회가 주어진다."
     },
     {
       "title": "함께 쓰는 기후 웹소설 이벤트 (환경재단)",
@@ -293,7 +307,8 @@
       "eligibility": "",
       "benefit": "대상 1편 500만 원, 우수상 2편 각 300만 원",
       "apply": "우편만 접수 (07207 서울시 영등포구 양평로 157 투웨니퍼스트밸리 801호), 발표 2027-04-05",
-      "source": "https://www.contestkorea.com/boad/bd_stat/egoread.php?bd=26&seq=13309"
+      "source": "https://www.contestkorea.com/boad/bd_stat/egoread.php?bd=26&seq=13309",
+      "detail": "10~15세 독자를 대상으로 역사동화·창작동화(청소년소설 포함)와 논픽션 지식정보책 부문을 모집한다. 대상 1편에 500만 원, 우수상 2편에 각 300만 원을 시상하며 완성 원고를 우편으로만 접수한다."
     },
     {
       "title": "제27회 계간 문예창작 신인상 공모",
@@ -321,7 +336,8 @@
       "eligibility": "미등단 신인, 연령 제한 없음, 미발표 창작품",
       "benefit": "부문별 상금 200만 원",
       "apply": "이메일 또는 콘테스트코리아, 마감 18:00 (접수 2026-12-01~)",
-      "source": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030110001&str_no=202602240031"
+      "source": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030110001&str_no=202602240031",
+      "detail": "연령 제한 없이 미등단 신인을 대상으로 시 5편 또는 수필 2편을 받으며, 주제와 분량은 자유이다. 부문별 상금은 200만원이고 당선작은 『상상인』 봄호에 실린다."
     },
     {
       "title": "제21회 쿨투라 신인상 모집 (문화전문지 쿨투라)",
@@ -336,7 +352,9 @@
       "eligibility": "",
       "benefit": "",
       "apply": "",
-      "source": "https://www.instagram.com/p/DhF0pMgnX1m/"
+      "source": "https://www.instagram.com/p/DhF0pMgnX1m/",
+      "detail": "문학·영화·음악·미술·공연·문화예술 평론과 시·소설·동화 창작 부문을 모집한다. 분량은 평론 50매 내외, 신작시 5편 이상, 소설 70매 내외, 동화 30매 내외이며 각 부문 소정의 고료와 상패가 주어진다.",
+      "original": "https://www.instagram.com/p/DgemRUZPwG0/"
     },
     {
       "title": "2027년 봄편 쓰담글판 문안 공모전 (시흥시)",
@@ -391,10 +409,12 @@
         "소설"
       ],
       "field": "스토리 (주제: 할래 말래? 고민보다 GO!)",
-      "eligibility": "대학생·대학원생·일반인 (일부 안내에 지역 제한 표기)",
+      "eligibility": "서울·경기 거주 2002~2008년생",
       "benefit": "대상 100만 원, 최우수상 50만 원 등",
       "apply": "접수 2026-12-18~로 안내됨 (방법 미확인)",
-      "source": "https://www.instagram.com/p/DhJ2icGlB40/"
+      "source": "https://www.instagram.com/p/DhJ2icGlB40/",
+      "detail": "주제 '할래 말래? 고민보다 GO!'로, 고민 끝에 내린 선택과 그 뒤의 이야기를 세 가지 질문에 답하는 온라인 작성 방식으로 받는다. 서울·경기 거주 2002~2008년생이 대상이며 총 13명을 뽑아 대상 100만원을 준다.",
+      "original": "https://ressothundergo02pre.vercel.app"
     },
     {
       "title": "2027 계간 시에 신인상 작품공모 상반기",
@@ -458,7 +478,8 @@
       "eligibility": "",
       "benefit": "상금 100만 원으로 안내됨",
       "apply": "이메일 poemsijak@hanmail.net",
-      "source": "https://www.threads.com/@moducontest/post/DhFN3hCgKGx"
+      "source": "https://www.threads.com/@moducontest/post/DhFN3hCgKGx",
+      "detail": "계간 『시작』이 시 5편 또는 시 평론 1편을 이메일로 받으며, 자격 제한 없이 누구나 응모할 수 있다. 당선자에게는 상금 100만원과 트로피, 창작활동 지원이 주어지고 당선작은 2027년 봄호에 실린다."
     },
     {
       "title": "제7회 계간 파란 신인상 공모",
@@ -487,7 +508,8 @@
       "apply": "기타 접수, 접수 2026-11-02~",
       "source": "https://write.sapmanri.com/c/포스텍-2027-sf-어워드-34d4a7.html",
       "organizer": "소통과공론연구소",
-      "original": "http://icp.postech.ac.kr/bbs/board.php?tbl=bbs72&mode=VIEW&num=47"
+      "original": "http://icp.postech.ac.kr/bbs/board.php?tbl=bbs72&mode=VIEW&num=47",
+      "detail": "이공계 대학(원)생을 대상으로 SF 단편소설을 공모하며 최고 상금은 500만원이다. 응모작과 창작 확인서 등 제출서류를 이메일로 보내고 응모신청서 양식까지 제출해야 하며, 핵심 요소를 생성형 AI로 만든 작품은 심사에서 제외된다."
     },
     {
       "title": "2027 우리문학 봄호 신춘 신인상 공모",
@@ -500,7 +522,8 @@
       "eligibility": "타 문예지 미등단 신인",
       "benefit": "",
       "apply": "이메일 접수 (세부 요강 미확인)",
-      "source": "https://write.sapmanri.com/c/2027-%EC%9A%B0%EB%A6%AC%EB%AC%B8%ED%95%99-%EB%B4%84%ED%98%B8-%EC%8B%A0%EC%9D%B8%EC%83%81-%EA%B3%B5%EB%AA%A8-ed8e3e.html"
+      "source": "https://write.sapmanri.com/c/2027-%EC%9A%B0%EB%A6%AC%EB%AC%B8%ED%95%99-%EB%B4%84%ED%98%B8-%EC%8B%A0%EC%9D%B8%EC%83%81-%EA%B3%B5%EB%AA%A8-ed8e3e.html",
+      "detail": "『우리문학』 봄호 신춘 신인상으로 시 등 문학 부문 작품을 모집한다. 타 문예지 미등단 신인이 대상이며 이메일로 접수한다."
     },
     {
       "title": "《수필가》 2027년 봄호 신인등단 작품 공모전",
@@ -1037,6 +1060,21 @@
       "apply": "apply.changbi.com 또는 우편, 온라인 접수 2027-03-01~, 마감 17:59:59 (우편 마감일 소인 유효), 발표 2027-08",
       "source": "https://www.changbi.com/contest?type=2",
       "detail": "신인소설상(단편 80매 내외 2편), 신인시인상(시 5~10편), 신인평론상(문학평론 80매 내외 1편) 세 부문입니다. 온라인·우편 응모를 모두 받으며 온라인 접수 오픈은 2027년 3월 1일 예정입니다."
+    },
+    {
+      "title": "제3회 길벗어린이 민들레문학상",
+      "deadline": "2027-05-31",
+      "categories": [
+        "아동·청소년"
+      ],
+      "organizer": "길벗어린이",
+      "field": "초등 저·중·고학년 대상 중·장편 동화 (저학년 원고지 100~120매, 중학년 150매 내외, 고학년 150~300매)",
+      "detail": "신인·기성 작가 모두 응모할 수 있는 미발표 완성 동화 원고 공모로, 단편 단독·동시·논픽션은 제외되고 단편모음집은 같은 분량 기준이 적용된다. 수상작은 출판권설정계약을 맺어 단행본으로 출간된다.",
+      "eligibility": "신인·기성 작가 모두, 미발표 완성 원고",
+      "benefit": "대상 1,000만 원, 우수상 500만 원과 상패 (인세 별도)",
+      "apply": "지원서와 완성 원고를 한 파일(HWP/Word)로 이메일 contest@gilbutkid.co.kr, 접수 2026-12-01~, 발표 2027-08-18",
+      "source": "https://www.instagram.com/p/DhNe0GZFIxq/",
+      "original": "https://gilbutkid.co.kr/51/?bmode=view&idx=176128387&t=board"
     },
     {
       "title": "제34회 황금도깨비상 그림책 부문 (비룡소)",
