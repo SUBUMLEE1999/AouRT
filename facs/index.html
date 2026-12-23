@@ -300,6 +300,20 @@ function buildRig(W,H,items,sourceName){
     mouth:byRole.mouth?center(byRole.mouth.bbox):[headC[0],headC[1]+H*0.08],
   };
   rig={W,H,layers,byRole,anchors};
+  // 몸을 상/하로 나눠 상체가 머리를 따라가게 한다 (목 잘림 방지)
+  if(byRole.body){
+    const splitY=anchors.neck[1]+H*0.10, feather=H*0.14;
+    const mk=upper=>{
+      const c=document.createElement("canvas");c.width=W;c.height=H;
+      const x=c.getContext("2d");x.drawImage(byRole.body.canvas,0,0);
+      x.globalCompositeOperation="destination-in";
+      const g=x.createLinearGradient(0,splitY-feather/2,0,splitY+feather/2);
+      if(upper){g.addColorStop(0,"rgba(0,0,0,1)");g.addColorStop(1,"rgba(0,0,0,0)");}
+      else{g.addColorStop(0,"rgba(0,0,0,0)");g.addColorStop(1,"rgba(0,0,0,1)");}
+      x.fillStyle=g;x.fillRect(0,0,W,H);return c;
+    };
+    rig.bodyUpper=mk(true); rig.bodyLower=mk(false);
+  }
   document.querySelector(".rigWrap svg").style.display="none";
   canvas.style.display="block";
   const found=ORDER.filter(r=>byRole[r]);
@@ -413,9 +427,20 @@ window.__drawAutoRig=function(p){
     ctx.translate(p.ParamAngleX*1.15*u+(extra||0),p.ParamAngleY*1.0*u);
   };
   const feat=p.ParamAngleX*0.55*u;
-  draw(byRole.body,around([W/2,H*0.85],()=>ctx.rotate(p.ParamAngleZ*0.12*Math.PI/180)));
+  const follow=k=>()=>{
+    ctx.translate(anchors.neck[0],anchors.neck[1]);
+    ctx.rotate(p.ParamAngleZ*0.75*k*Math.PI/180);
+    ctx.translate(-anchors.neck[0],-anchors.neck[1]);
+    ctx.translate(p.ParamAngleX*1.15*u*k,p.ParamAngleY*1.0*u*k);
+  };
+  if(rig.bodyUpper){
+    ctx.save();follow(0.22)();ctx.drawImage(rig.bodyLower,0,0);ctx.restore();
+    ctx.save();follow(0.62)();ctx.drawImage(rig.bodyUpper,0,0);ctx.restore();
+  }else{
+    draw(byRole.body,follow(0.35));
+  }
   // extras under face (original order), then canonical order
-  rig.layers.filter(l=>l.role==="extra"&&center(l.bbox)[1]>=anchors.neck[1]).forEach(l=>draw(l));
+  rig.layers.filter(l=>l.role==="extra"&&center(l.bbox)[1]>=anchors.neck[1]).forEach(l=>draw(l,follow(0.3)));
   draw(byRole.hair_back,headFn(-p.ParamAngleX*0.25*u));
   draw(byRole.face,headFn(0));
   // cheeks
