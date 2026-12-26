@@ -207,7 +207,7 @@ fetch("data.json?v=" + Date.now())
   .then(function(data){
     contests = data.contests || [];
     document.getElementById("updated").textContent =
-      "최종 업데이트: " + (data.updated || "-") + " · 모집 중/예정 " + contests.length + "건";
+      "최종 업데이트: " + (data.updated || "-") + (data.checked_at ? " · 마지막 확인: " + data.checked_at : "") + " · 모집 중/예정 " + contests.length + "건";
     render();
   })
   .catch(function(err){

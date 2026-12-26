@@ -132,7 +132,7 @@ fetch("data.json?v=" + Date.now())
       return String(b.date || "").localeCompare(String(a.date || ""));
     });
     document.getElementById("updated").textContent =
-      (d.updated ? d.updated + " 업데이트 · " : "") + state.items.length + "건";
+      (d.updated ? "최종 업데이트: " + d.updated + " · " : "") + (d.checked_at ? "마지막 확인: " + d.checked_at + " · " : "") + state.items.length + "건";
     render();
   })
   .catch(function () {
