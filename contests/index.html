@@ -68,11 +68,43 @@ dd{margin:0;overflow-wrap:anywhere}
 .source .sub{color:var(--accent);font-size:.88rem;text-decoration:none}
 .source .sub:hover{text-decoration:underline}
 .empty{color:var(--muted);padding:28px 0;text-align:center}
+.card h3 a{color:inherit;text-decoration:none}
+.card h3 a:hover{color:var(--accent);text-decoration:underline}
+.ai-line{margin:12px 0 0;padding:12px 14px;background:var(--accent-soft);
+  border-radius:10px;font-size:.93rem}
+.ai-line b{color:var(--accent)}
+.btn-detail{display:inline-block;border:1px solid var(--accent);color:var(--accent);
+  font-weight:700;font-size:.92rem;padding:8px 15px;border-radius:10px;
+  text-decoration:none;background:transparent}
+.btn-detail:hover{background:var(--accent-soft)}
+.detail-back{display:inline-block;margin-bottom:18px;color:var(--accent);
+  text-decoration:none;font-weight:700}
+.detail-card{background:var(--surface);border:1px solid var(--border);
+  border-radius:16px;padding:26px 28px;box-shadow:var(--shadow)}
+.detail-card h2{font-family:Georgia,"Nanum Myeongjo","Noto Serif KR",serif;
+  font-size:1.55rem;line-height:1.35;margin:8px 0 4px}
+.ai-box{margin:20px 0;padding:18px 20px;background:var(--accent-soft);
+  border:1px solid var(--border);border-radius:14px}
+.ai-box .ai-label{font-size:.8rem;font-weight:800;letter-spacing:.06em;
+  color:var(--accent);text-transform:uppercase}
+.ai-box .ai-head{font-size:1.08rem;font-weight:700;line-height:1.55;margin:6px 0 12px}
+.ai-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 20px;font-size:.93rem}
+.ai-grid h4{margin:0 0 4px;font-size:.88rem;color:var(--accent)}
+.ai-grid p,.ai-grid ul{margin:0}
+.ai-grid ul{padding-left:18px}
+.ai-note{margin:14px 0 0;color:var(--muted);font-size:.82rem}
+.detail-card dl{grid-template-columns:76px 1fr;font-size:.97rem;gap:7px 14px}
+.similar{margin-top:30px}
+.similar .list{gap:10px}
+.notice{margin-top:18px;color:var(--muted);font-size:.86rem}
 footer{margin-top:52px;color:var(--muted);font-size:.85rem;text-align:center}
 @media (max-width:560px){
   h1{font-size:1.6rem}
   .card{padding:16px}
   dl{grid-template-columns:44px 1fr}
+  .detail-card{padding:20px 18px}
+  .detail-card dl{grid-template-columns:64px 1fr}
+  .ai-grid{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -121,6 +153,51 @@ function row(label, value){
   if(!value) return "";
   return "<dt>" + label + "</dt><dd>" + esc(value) + "</dd>";
 }
+function contestId(c){
+  var s = (c.title || "") + "|" + (c.deadline || "");
+  var h = 5381;
+  for(var i = 0; i < s.length; i++){ h = ((h << 5) + h + s.charCodeAt(i)) >>> 0; }
+  return h.toString(36);
+}
+var PROFILE = {
+  "소설": "완성된 단편·장편 원고를 보유했거나, 이야기의 구조를 끝까지 끌고 가는 데 강점이 있는 소설 지망생",
+  "시": "짧은 호흡의 언어 감각과 이미지 구축에 강점이 있고, 등단·발표 기회를 찾는 시인 지망생",
+  "산문·수필": "일상의 경험과 개인적 서사를 글로 풀어내는 데 강점이 있는 에세이·수필 작가 지망생",
+  "비문학": "특정 분야의 전문 지식이나 취재·분석 역량을 책의 형태로 확장하려는 저자 지망생",
+  "아동·청소년": "어린이·청소년 독자의 눈높이와 정서를 이해하고, 그 세대의 언어로 이야기를 쓰는 작가 지망생",
+  "그림책": "글과 그림이 함께 작동하는 서사를 구상할 수 있고, 더미북 단계까지 준비할 수 있는 그림책 작가 지망생",
+  "평론·문예지": "작품 분석과 비평적 글쓰기에 강점이 있고, 문예지 지면을 통해 이름을 알리고 싶은 평론가·작가 지망생"
+};
+function analyze(c){
+  var cats = c.categories || [];
+  var text = [c.title, c.field, c.detail, c.eligibility, c.benefit, c.apply].join(" ");
+  var dd = dday(c);
+  var fits = cats.filter(function(t){ return PROFILE[t]; }).map(function(t){ return PROFILE[t]; });
+  if(!fits.length) fits = ["문학 창작을 시작하거나 발표 기회를 넓히려는 작가 지망생"];
+  var signals = [];
+  if(/신인|등단|미등단|데뷔/.test(text)) signals.push("신인·등단 지향 공모로 보여, 첫 발표 기회를 노리는 작가에게 특히 맞습니다.");
+  if(/출간|단행본|연재|책으로/.test(text)) signals.push("수상 이후 출간·연재로 이어질 가능성이 있어, 책 한 권 분량의 기획을 가진 작가에게 유리합니다.");
+  if(/누구나|전 국민|제한 없음|자격 제한 없/.test(text)) signals.push("자격 제한이 넓어 진입 장벽이 낮은 편입니다.");
+  if(/청소년|대학생|청년/.test(text)) signals.push("연령·신분 자격이 정해져 있어 해당 조건에 맞는 작가만 응모할 수 있습니다.");
+  if(/여성/.test(text)) signals.push("여성 작가 대상 공모입니다.");
+  if(/지역|거주|도민|시민/.test(c.eligibility || "")) signals.push("지역 자격 조건이 있을 수 있어 거주 요건을 먼저 확인해야 합니다.");
+  var prep, prepWhy;
+  if(dd !== null && dd < 0){ prep = "마감됨"; prepWhy = "이미 마감된 공모전입니다. 다음 회차 일정을 가늠하는 참고용으로 보세요."; }
+  else if(dd !== null && dd <= 14){ prep = "준비된 원고 필요"; prepWhy = "마감이 임박해, 이미 완성했거나 다듬을 단계의 원고가 있는 작가에게 맞습니다."; }
+  else if(/장편|원고지\s*[0-9]{3}|[0-9]{3}\s*매|A4\s*[0-9]{2}/.test(text)){ prep = "높음"; prepWhy = "요구 분량이 큰 편이라 원고 준비에 충분한 시간이 필요합니다."; }
+  else if(dd !== null && dd >= 60){ prep = "여유 있음"; prepWhy = "마감까지 기간이 넉넉해, 지금부터 원고를 새로 준비해도 도전할 수 있습니다."; }
+  else { prep = "보통"; prepWhy = "마감까지 남은 기간 안에 기존 원고를 다듬어 응모하기 적당한 수준입니다."; }
+  var barrier = /누구나|전 국민|제한 없음/.test(text) ? "낮음 — 자격 제한이 넓습니다."
+    : (c.eligibility ? "자격 확인 필요 — " + c.eligibility : "공고 원문에서 자격 조건 확인이 필요합니다.");
+  var cautions = [];
+  if(/우편|등기|방문 접수|직접 제출/.test(text)) cautions.push("우편·방문 접수가 포함될 수 있어 발송 일정을 미리 잡아야 합니다.");
+  if(/중복|타 공모|미발표|순수 창작/.test(text)) cautions.push("미발표작·중복 응모 관련 규정을 원문에서 확인하세요.");
+  if(!c.original) cautions.push("주최 측 원문 링크가 아직 연결되지 않아, 세부 요강은 출처 페이지에서 확인하세요.");
+  if(!cautions.length) cautions.push("세부 요강과 제출 형식은 모집공고 원문 기준으로 최종 확인하세요.");
+  var head = fits[0] + "에게 추천합니다. " + prepWhy;
+  return {head: head, fits: fits, signals: signals, prep: prep, prepWhy: prepWhy,
+          barrier: barrier, cautions: cautions};
+}
 function cardHTML(c){
   var dd = dday(c);
   var closed = dd !== null && dd < 0;
@@ -134,26 +211,21 @@ function cardHTML(c){
   var tags = (c.categories || []).map(function(t){
     return '<span class="tag">' + esc(t) + "</span>";
   }).join("");
-  var original = c.original || c.source;
-  var source = original
-    ? '<p class="source"><a class="btn-original" href="' + esc(original) + '" target="_blank" rel="noopener">모집공고 원문 보기 ↗</a>'
-      + (c.original && c.source && c.original !== c.source
-          ? '<a class="sub" href="' + esc(c.source) + '" target="_blank" rel="noopener">출처 세부 페이지</a>' : "")
-      + "</p>"
-    : "";
+  var id = contestId(c);
+  var a = analyze(c);
+  var source = '<p class="source"><a class="btn-detail" href="?c=' + id + '" data-detail="' + id + '">상세 정보와 추천 분석 보기</a></p>';
   return '<article class="card' + (urgent ? " urgent" : "") + (closed ? " closed" : "") + '">'
-    + '<div class="card-top"><h3>' + esc(c.title) + "</h3>"
+    + '<div class="card-top"><h3><a href="?c=' + id + '" data-detail="' + id + '">' + esc(c.title) + "</a></h3>"
     + '<span class="' + badgeCls + '">' + esc(badge) + "</span>"
     + (deadlineText ? '<span class="deadline">' + esc(deadlineText) + "</span>" : "")
     + "</div>"
     + (tags ? '<div class="tags">' + tags + "</div>" : "")
+    + '<p class="ai-line"><b>AouRT 추천</b> · ' + esc(a.head) + "</p>"
     + "<dl>"
     + row("주최", c.organizer)
     + row("분야", c.field)
-    + row("세부 내용", c.detail)
     + row("자격", c.eligibility)
     + row("혜택", c.benefit)
-    + row("접수", c.apply)
     + "</dl>"
     + source
     + "</article>";
@@ -184,6 +256,102 @@ function render(){
   }
   document.getElementById("main").innerHTML = html;
 }
+function badgeHTML(c){
+  var dd = dday(c);
+  if(dd === null) return '<span class="dday">' + esc(c.deadline_note || "마감 미정") + "</span>";
+  if(dd < 0) return '<span class="dday closed">마감됨</span>';
+  if(dd === 0) return '<span class="dday urgent">D-Day</span>';
+  return '<span class="dday' + (dd <= 7 ? " urgent" : "") + '">D-' + dd + "</span>";
+}
+function renderDetail(c){
+  var a = analyze(c);
+  var tags = (c.categories || []).map(function(t){
+    return '<span class="tag">' + esc(t) + "</span>";
+  }).join("");
+  var original = c.original || c.source;
+  var similar = contests.filter(function(x){
+    if(x === c) return false;
+    var dd = dday(x);
+    if(dd !== null && dd < 0) return false;
+    return (x.categories || []).some(function(t){ return (c.categories || []).indexOf(t) !== -1; });
+  }).sort(function(x, y){ return (x.deadline || "9999") < (y.deadline || "9999") ? -1 : 1; }).slice(0, 3);
+  document.title = c.title + " — AouRT 공모전";
+  document.getElementById("tabs").style.display = "none";
+  document.getElementById("main").innerHTML =
+    '<a class="detail-back" href="./" data-back="1">← 공모전 목록으로</a>'
+    + '<article class="detail-card">'
+    + '<div class="card-top">' + badgeHTML(c)
+    + (c.deadline ? '<span class="deadline">마감 ' + esc(c.deadline) + "</span>" : "") + "</div>"
+    + "<h2>" + esc(c.title) + "</h2>"
+    + (tags ? '<div class="tags">' + tags + "</div>" : "")
+    + '<section class="ai-box" aria-label="AI 추천 분석">'
+    + '<div class="ai-label">AI 분석 · 어떤 작가에게 추천하나요</div>'
+    + '<p class="ai-head">' + esc(a.head) + "</p>"
+    + '<div class="ai-grid">'
+    + "<div><h4>이런 작가에게 맞아요</h4><ul>"
+    + a.fits.map(function(f){ return "<li>" + esc(f) + "</li>"; }).join("") + "</ul></div>"
+    + "<div><h4>준비 강도</h4><p><b>" + esc(a.prep) + "</b> — " + esc(a.prepWhy) + "</p></div>"
+    + "<div><h4>진입 장벽</h4><p>" + esc(a.barrier) + "</p></div>"
+    + "<div><h4>주의할 점</h4><ul>"
+    + a.cautions.map(function(f){ return "<li>" + esc(f) + "</li>"; }).join("") + "</ul></div>"
+    + (a.signals.length
+        ? "<div><h4>공고에서 읽히는 신호</h4><ul>"
+          + a.signals.map(function(f){ return "<li>" + esc(f) + "</li>"; }).join("") + "</ul></div>"
+        : "")
+    + "</div>"
+    + '<p class="ai-note">위 분석은 공고에 공개된 분야·자격·혜택·마감 정보를 바탕으로 자동 생성한 추천입니다. 심사 기준을 보장하지 않으며, 최종 조건은 모집공고 원문을 확인하세요.</p>'
+    + "</section>"
+    + "<dl>"
+    + row("주최", c.organizer)
+    + row("분야", c.field)
+    + row("세부 내용", c.detail)
+    + row("자격", c.eligibility)
+    + row("혜택", c.benefit)
+    + row("접수", c.apply)
+    + row("마감일", c.deadline ? c.deadline + (c.deadline_note ? " (" + c.deadline_note + ")" : "") : c.deadline_note)
+    + "</dl>"
+    + (original
+        ? '<p class="source"><a class="btn-original" href="' + esc(original) + '" target="_blank" rel="noopener">모집공고 원문 보기 ↗</a>'
+          + (c.original && c.source && c.original !== c.source
+              ? '<a class="sub" href="' + esc(c.source) + '" target="_blank" rel="noopener">출처 세부 페이지</a>' : "")
+          + "</p>"
+        : "")
+    + '<p class="notice">이 페이지의 정보는 공개된 공모전 공고를 바탕으로 정리한 것입니다. 마감일·자격·제출 형식 등 최종 조건은 주최 측 원문 공고가 기준입니다.</p>'
+    + "</article>"
+    + (similar.length
+        ? '<section class="similar"><h2 class="section">비슷한 공모전</h2><div class="list">'
+          + similar.map(cardHTML).join("") + "</div></section>"
+        : "");
+  window.scrollTo(0, 0);
+}
+function showList(){
+  document.title = "문학·출판 공모전 리스트 — AouRT";
+  document.getElementById("tabs").style.display = "";
+  render();
+}
+function route(){
+  var m = /[?&]c=([a-z0-9]+)/.exec(location.search);
+  if(m){
+    var found = null;
+    contests.forEach(function(c){ if(contestId(c) === m[1]) found = c; });
+    if(found){ renderDetail(found); return; }
+  }
+  showList();
+}
+document.getElementById("main").addEventListener("click", function(e){
+  var t = e.target;
+  while(t && t !== this && !t.getAttribute("data-detail") && !t.getAttribute("data-back")) t = t.parentNode;
+  if(!t || t === this) return;
+  e.preventDefault();
+  if(t.getAttribute("data-back")){
+    history.pushState(null, "", location.pathname);
+    route();
+  } else {
+    history.pushState(null, "", "?c=" + t.getAttribute("data-detail"));
+    route();
+  }
+});
+window.addEventListener("popstate", route);
 function renderTabs(){
   var nav = document.getElementById("tabs");
   nav.innerHTML = CATEGORIES.map(function(cat){
@@ -207,8 +375,8 @@ fetch("data.json?v=" + Date.now())
   .then(function(data){
     contests = data.contests || [];
     document.getElementById("updated").textContent =
-      "최종 업데이트: " + (data.updated || "-") + (data.checked_at ? " · 마지막 확인: " + data.checked_at : "") + " · 모집 중/예정 " + contests.length + "건";
-    render();
+      "최종 업데이트: " + (data.updated || "-") + (data.checked_at ? " · 마지막 확인: " + data.checked_at : "") + " · 모집 중/예정 " + contests.filter(function(c){ var dd = dday(c); return dd === null || dd >= 0; }).length + "건";
+    route();
   })
   .catch(function(err){
     document.getElementById("updated").textContent = "";
