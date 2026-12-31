@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-31 12:00",
- "checked_at": "2026-12-31 12:00",
+ "updated": "2027-01-01 00:00",
+ "checked_at": "2027-01-01 00:00",
  "contests": [
   {
    "title": "월간 「삶의 온기」 27. 2월 호 원고 모집 (도서출판 하영인)",
@@ -426,6 +426,21 @@
    "apply": "이메일 munhak2020@daum.net 또는 우편 (04558 서울시 중구 창경궁로1길 29, 3층 문학秀 사무국)",
    "source": "https://ilovecontest.com/bbs/board.php?bo_table=contest&wr_id=6098",
    "original": "https://ilovecontest.com/bbs/board.php?bo_table=contest&wr_id=6098"
+  },
+  {
+   "title": "2027 광화문글판 봄편 문안 공모 (교보생명)",
+   "deadline": "2027-01-03",
+   "categories": [
+    "산문·수필"
+   ],
+   "organizer": "교보생명",
+   "field": "광화문글판 문안, 주제 '봄, 새싹, 첫걸음, 마중' (20~30자, 띄어쓰기 포함 40자 내외)",
+   "detail": "봄·새싹·첫걸음·마중을 주제로 직접 창작한 글귀나 문학·영화·드라마·노래·웹툰 등에서 발췌한 글귀(출처 명기 필수)를 모집하며, 선정작은 2027년 3월 2일부터 5월 30일까지 광화문글판에 게시됩니다. 1인 다건 참여가 가능합니다.",
+   "eligibility": "제한 없음 (1인 다건 참여 가능)",
+   "benefit": "게시작 1명 상금 100만 원 (기존 발표 작품 글귀는 30만 원), 우수작 20명 교보문고 상품권 3만 원 상당",
+   "apply": "교보생명 '내가 쓰는 광화문글판' 페이지 온라인 접수, 접수 2026-09-28~2027-01-03",
+   "source": "https://news.kyobo.com/2027-%ea%b4%91%ed%99%94%eb%ac%b8%ea%b8%80%ed%8c%90-%eb%b4%84%ed%8e%b8-%eb%ac%b8%ec%95%88-%ea%b3%b5%eb%aa%a8-%ec%95%88%eb%82%b4/",
+   "original": "https://news.kyobo.com/2027-%ea%b4%91%ed%99%94%eb%ac%b8%ea%b8%80%ed%8c%90-%eb%b4%84%ed%8e%b8-%eb%ac%b8%ec%95%88-%ea%b3%b5%eb%aa%a8-%ec%95%88%eb%82%b4/"
   },
   {
    "title": "가지고 있던 원고, 복붙했더니 내 책이 나왔다! (모두출판)",
