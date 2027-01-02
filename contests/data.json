@@ -1,6 +1,6 @@
 {
- "updated": "2027-01-02 00:00",
- "checked_at": "2027-01-02 00:00",
+ "updated": "2027-01-02 12:00",
+ "checked_at": "2027-01-02 12:00",
  "contests": [
   {
    "title": "월간 「삶의 온기」 27. 2월 호 원고 모집 (도서출판 하영인)",
@@ -804,6 +804,21 @@
    "source": "https://write.sapmanri.com/c/%EA%B3%84%EB%9E%80%EA%B3%B5%EB%A3%A1-%EB%8F%99%ED%99%94-%EB%A6%AC%EB%A9%94%EC%9D%B4%ED%81%AC-%EC%8A%A4%ED%86%A0%EB%A6%AC-%EA%B3%B5%EB%AA%A8%EC%A0%84-320d25.html",
    "detail": "기존 동화를 오늘날의 현실에 맞게 재해석한 창작 스토리 * 연애, 우정, 가족, 인간관계 * 취업, 진로, 대학생활, 직장생활 * 자존감, 비교, 불안, 성장 * 독립, 경제적 고민, 청춘의 일상 * 그 외 현대인들이 공감할 수 있는 자유로운 이야기 ※ 국내외 동화 모두 가능하며, 소재와 형식은…",
    "original": "https://www.eggdino.site/"
+  },
+  {
+   "title": "International Silent Book Contest 2027 – Gianni De Conno Award (Carthusia Edizioni)",
+   "deadline": "2027-01-15",
+   "categories": [
+    "그림책"
+   ],
+   "organizer": "Carthusia Edizioni (이탈리아)",
+   "field": "글 없는 그림책 (미발표 완성작, 주제·독자 연령 제한 없음)",
+   "detail": "제목·부제 외 글자 없이 그림만으로 이야기를 전하는 미발표 그림책을 모집하는 국제 공모로, 1인 최대 3작품까지 응모할 수 있다. 결선작 10~16편은 볼로냐 국제아동도서전 등에 전시되고, 수상작은 2027년 6월까지 Carthusia에서 출간될 예정이다. AI 생성 이미지는 허용되지 않는다.",
+   "eligibility": "2027-01-15 기준 만 18세 이상, 국적·거주지 제한 없음",
+   "benefit": "수상작 선인세 €2,500 + Carthusia Edizioni 출간 계약, 결선작 전시",
+   "apply": "공식 사이트 온라인 등록·업로드, 작품당 참가비 €60 (환불 불가), 마감 2027-01-15",
+   "source": "https://silentbookcontest.com/wp-content/uploads/2026/07/SILENT-BOOK-CONTEST-2027_RULES-ENG.pdf",
+   "original": "https://silentbookcontest.com/wp-content/uploads/2026/07/SILENT-BOOK-CONTEST-2027_RULES-ENG.pdf"
   },
   {
    "title": "2026 계간 시학과 시 32호 신인문학상 공모",
@@ -1829,6 +1844,21 @@
    "apply": "이메일 story@wschool.co.kr (한글 파일), 발표 2027-12-20",
    "source": "https://cwms.korea.ac.kr/bbs/cwms/508/274510/artclView.do",
    "detail": "청소년 대상 장편소설 (원고지 500매 내외, 장르 제한 없음)을(를) 모집한다. 자격: 제한 없음, AI 생성 작품 불가. 혜택: 상패 및 상금(선인세) 2,000만 원, 단행본 출간."
+  },
+  {
+   "title": "문익환 목사 창작희곡 공모전",
+   "deadline": "2027-12-31",
+   "categories": [
+    "소설"
+   ],
+   "organizer": "문익환 공연작품 기획모임",
+   "field": "창작 희곡 (90분 이상, 장르 불문 공연 가능 대본)",
+   "detail": "문익환 목사의 삶과 민주·평화·통일 정신을 동시대적 관점에서 조명하는 공연 대본을 모집하며, 이번 한 번만 열리는 공모로 안내된다. 미발표 순수창작물이어야 하고 생성형 AI로 작성한 작품은 접수할 수 없으며, 수상작 공연권은 5년간 주최 측이 갖고 문학동네 단행본 출판이 가능하다.",
+   "eligibility": "제한 없음 (신인·기성 작가 모두 가능)",
+   "benefit": "총상금 1억 원 (1편 또는 2편 선정, 제세공과금 포함)",
+   "apply": "이메일 moonplay2027@gmail.com (신청서·작품 개요·희곡을 한글 및 PDF로 제출), 접수 2027-12-01~12-31, 발표 2028-01-31 예정",
+   "source": "https://write.sapmanri.com/c/%EB%AC%B8%EC%9D%B5%ED%99%98-%EB%AA%A9%EC%82%AC-%EC%B0%BD%EC%9E%91%ED%9D%AC%EA%B3%A1-%EA%B3%B5%EB%AA%A8%EC%A0%84-df23e4.html",
+   "original": "https://ilovecontest.com/bbs/board.php?bo_table=contest&wr_id=6073"
   }
  ]
 }
